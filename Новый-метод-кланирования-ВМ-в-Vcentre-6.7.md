@@ -6,4 +6,4 @@
 Для создания файла настроек:
 Menu –> Polices and Profiles–> +NEW…
 И далее, выбрав нужную ОС изаполняем все необходимые поля. После чего, в процессе клонирования ставим 2-е галочки:
- ![](file:///home/it/Desktop/VM-Clone.png)
+ [[/images/home/it/itsm.github.io.wiki/image/image.ext|ALT TEXT]]

@@ -22,9 +22,9 @@ Menu –> Polices and Profiles–> +NEW…
 
 Командлет создания клона ВМ:
 
-`$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore`  (*)
+`$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore  (*)`
 
-где `$VMNAME["VM_$i"]` — элементы массива
+где `$VMNAME["VM_$i"]` — элементы массива \\
 `$SourceVM="SourceVM_Name"`
 `$VMHOST = "Destination_Host"`
 `$DataStore="Detsination Store"`

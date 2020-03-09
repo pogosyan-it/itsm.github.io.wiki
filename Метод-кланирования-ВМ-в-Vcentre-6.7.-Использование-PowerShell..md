@@ -18,29 +18,29 @@ Menu –> Polices and Profiles–> +NEW…
 Пусть необходимо сделать Клоны VM_1_Clone, VM_2_Clone, … ВМ SourceVM и разместить все эти ВМ на хосте VMHOST в хранилище DataStore.
 Массив, элементами которого будут клоны ВМ SourceVM имеет вид:
 
-  $VMNAME = @{"VM_1" = "VM_1_Clone"; "VM_2" = "VM_2_Clone"; …}
+`  $VMNAME = @{"VM_1" = "VM_1_Clone"; "VM_2" = "VM_2_Clone"; …}`
 
 Командлет создания клона ВМ:
 
-$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore  (*)
+`$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore`  (*)
 
-где $VMNAME["VM_$i"] — элементы массива
-$SourceVM="SourceVM_Name"
-$VMHOST = "Destination_Host"
-$DataStore="Detsination Store"
+где `$VMNAME["VM_$i"]` — элементы массива
+`$SourceVM="SourceVM_Name"`
+`$VMHOST = "Destination_Host"`
+`$DataStore="Detsination Store"`
 Перебор массива осуществляется в цикле:
 
-     for ($i = 1; $i -le $VMNAME.Count; $i++).
+     `for ($i = 1; $i -le $VMNAME.Count; $i++)`.
 
 Чтобы уже при создании клонов добавить TAG`s и Notes:
 
- Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" 
- Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи" -Confirm:$False. \\ 
+ `Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" `
+ `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи" -Confirm:$False`. \\ 
 
 Если нужно использовать файл конфигурации file_name, с настройками, то (*)
 будет выглядить так:
 
-   $VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore -OSCustomizationSpec ClientSpec -Name file_name.
+   `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore -OSCustomizationSpec ClientSpec -Name file_name`.
 
 
 

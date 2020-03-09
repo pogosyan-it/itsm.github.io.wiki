@@ -13,7 +13,7 @@ Menu –> Polices and Profiles–> +NEW…
 2. Процесс Клонирования удобно проводить средствами PowerCLI:
 Подключение к Vcenter Server:
 
- `Connect-VIServer -Server vcenter.rgs.ru -Protocol https -User 'rgs.ru\UserName' -Password 'Password'`
+ `Connect-VIServer -Server vcenter.rgs.ru -Protocol https -User 'domen\UserName' -Password 'Password'`
 
 Пусть необходимо сделать Клоны VM_1_Clone, VM_2_Clone, … ВМ SourceVM и разместить все эти ВМ на хосте VMHOST в хранилище DataStore.
 Массив, элементами которого будут клоны ВМ SourceVM имеет вид:
@@ -35,7 +35,7 @@ Menu –> Polices and Profiles–> +NEW…
 Чтобы уже при создании клонов добавить TAG`s и Notes:
 
  `Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" ` <br/>
- `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца ``nДата создания: 25.12.2019``nJIRA: Номер Задачи" -Confirm:$False`.
+ `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи"` `-Confirm:$False`.
 
 Если нужно использовать файл конфигурации file_name, с настройками, то (*)
 будет выглядить так:

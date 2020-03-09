@@ -24,7 +24,7 @@ Menu –> Polices and Profiles–> +NEW…
 
 `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore  (*)`
 
-где `$VMNAME["VM_$i"]` — элементы массива <br/>,
+ где, `$VMNAME["VM_$i"]` — элементы массива <br/>
 `$SourceVM="SourceVM_Name"` <br/>
 `$VMHOST = "Destination_Host"` <br/>
 `$DataStore="Detsination Store"` <br/>

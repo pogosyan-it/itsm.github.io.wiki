@@ -30,17 +30,17 @@ Menu –> Polices and Profiles–> +NEW…
 `$DataStore="Detsination Store"` <br/>
 Перебор массива осуществляется в цикле: 
 
-     `for ($i = 1; $i -le $VMNAME.Count; $i++)`.
+     `for ($i = 1; $i -le $VMNAME.Count; $i++)`
 
 Чтобы уже при создании клонов добавить TAG`s и Notes:
 
  `Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" `
- `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи" -Confirm:$False`. \\ 
+ `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи" -Confirm:$False`.
 
 Если нужно использовать файл конфигурации file_name, с настройками, то (*)
 будет выглядить так:
 
-   `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore -OSCustomizationSpec ClientSpec -Name file_name`.
+   `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore -OSCustomizationSpec ClientSpec -Name file_name`
 
 
 

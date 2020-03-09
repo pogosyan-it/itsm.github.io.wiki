@@ -34,7 +34,7 @@ Menu –> Polices and Profiles–> +NEW…
 
 Чтобы уже при создании клонов добавить TAG`s и Notes:
 
- `Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" `
+ `Get-VM $VMNAME["VM_$i"] | New-TagAssignment -Tag "Engin" ` <br/>
  `Set-VM -VM $VMNAME["VM_$i"] -Notes "Владелец: Имя_Владельца `nДата создания: 25.12.2019`nJIRA: Номер Задачи" -Confirm:$False`.
 
 Если нужно использовать файл конфигурации file_name, с настройками, то (*)

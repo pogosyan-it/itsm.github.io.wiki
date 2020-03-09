@@ -24,11 +24,11 @@ Menu –> Polices and Profiles–> +NEW…
 
 `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore  (*)`
 
-где `$VMNAME["VM_$i"]` — элементы массива,
-`$SourceVM="SourceVM_Name"`
-`$VMHOST = "Destination_Host"`
-`$DataStore="Detsination Store"`
-Перебор массива осуществляется в цикле:
+где `$VMNAME["VM_$i"]` — элементы массива <br/>,
+`$SourceVM="SourceVM_Name"` <br/>
+`$VMHOST = "Destination_Host"` <br/>
+`$DataStore="Detsination Store"` <br/>
+Перебор массива осуществляется в цикле: 
 
      `for ($i = 1; $i -le $VMNAME.Count; $i++)`.
 

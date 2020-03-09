@@ -18,13 +18,13 @@ Menu –> Polices and Profiles–> +NEW…
 Пусть необходимо сделать Клоны VM_1_Clone, VM_2_Clone, … ВМ SourceVM и разместить все эти ВМ на хосте VMHOST в хранилище DataStore.
 Массив, элементами которого будут клоны ВМ SourceVM имеет вид:
 
-`  $VMNAME = @{"VM_1" = "VM_1_Clone"; "VM_2" = "VM_2_Clone"; …}`
+`$VMNAME = @{"VM_1" = "VM_1_Clone"; "VM_2" = "VM_2_Clone"; …}`
 
 Командлет создания клона ВМ:
 
 `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore  (*)`
 
-где `$VMNAME["VM_$i"]` — элементы массива \\
+где `$VMNAME["VM_$i"]` — элементы массива,
 `$SourceVM="SourceVM_Name"`
 `$VMHOST = "Destination_Host"`
 `$DataStore="Detsination Store"`

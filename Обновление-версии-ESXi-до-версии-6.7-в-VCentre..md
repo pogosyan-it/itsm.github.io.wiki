@@ -7,7 +7,10 @@
    Update Manager --> BaseLine --> NEW Baseline <br/>
 
 2. Выбрать хост и обновить его.<br/>
-   Menu --> Host and Clusters --> Host_name --> Updates --> Attached Baselines --> Attach --> Attache Baseline <br/>Baseline
+   Menu --> Host and Clusters --> Host_name --> Updates --> Attached Baselines --> Attach --> Attache Baseline <br/>
     В меню выбрать созданное в предыдущем пункте имя Baseline, отметить (поставив галочку в чекбоксе) --> REMEDIATE <br/>
+Тут важно отметить 2 момента:
+1. Перед обновлением необходимо, чтобы хост был переведен в Maintenance Mode.
+2. Если хост не в кластере, то необходимо перед обновлением, перенести все ВМ на другой хост или хосты.
 
 

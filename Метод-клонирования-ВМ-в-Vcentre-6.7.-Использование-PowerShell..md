@@ -46,5 +46,6 @@ Menu –> Polices and Profiles–> +NEW…
 Скрипт для клонирования Виртуальных Машин: <br/>
 https://github.com/pogosyan-it/itsm.github.io/blob/master/VM-Clone.ps1
 
+
  
 

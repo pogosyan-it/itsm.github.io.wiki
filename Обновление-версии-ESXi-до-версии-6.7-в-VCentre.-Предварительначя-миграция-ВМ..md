@@ -15,7 +15,8 @@
 
 &nbsp;&nbsp;&nbsp;В случае когда нельзя отключать ВМ и хост не находиться в кластере (так как если хост в кластере, то при переводе его в Maintenance Mode он сам переносит ВМ на другие хосты кластера) и ВМ крутиться на нем такое количество, что в ручную перенести не представляется возможным уместно воспользоваться PWCLI: <br\>
 
-`Get-VM | Where {($_.VMHost.Name -eq "**HOST_NAME**") -and ($_.powerstate -eq 'PoweredOn')}|Select Name, @{N="Datastore";E={[string]::Join(',',(Get-Datastore -Id $_.DatastoreIdList | Select -ExpandProperty Name))}}`
+**`Get-VM | Where {($_.VMHost.Name -eq "HOST_NAME") -and ($_.powerstate -eq 'PoweredOn')}|Select Name |export-csv .\myreport.csv`**
+
 
 
 

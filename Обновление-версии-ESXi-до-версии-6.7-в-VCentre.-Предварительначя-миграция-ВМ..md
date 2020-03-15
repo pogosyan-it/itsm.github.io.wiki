@@ -15,7 +15,7 @@
 
 &nbsp;&nbsp;&nbsp;В случае когда нельзя отключать ВМ и хост не находиться в кластере и ВМ крутится на нем такое кол-во, что в ручную перенести не представляется возможным, уместно воспользоваться PWCLI: 
 
-**`Get-VM | Where {($_.VMHost.Name -eq "HOST_NAME") -and ($_.powerstate -eq 'PoweredOn')}|Select Name |export-csv .\VM_List.csv`**
+**`Get-VM | Where {($_.VMHost.Name -eq "HOST_NAME") -and ($_.powerstate -eq 'PoweredOn')}|Select Name |export-csv .\VM_List.csv`** <br/>
 Команда, экспортирует в csv файл все ВМ работающие на хосте с именем HOST_NAME. <br/>
 Этот файл понадобиться когда, чтобы все ВМ вернуть на место после того как обновление хоста будет завершено.
 <br/>

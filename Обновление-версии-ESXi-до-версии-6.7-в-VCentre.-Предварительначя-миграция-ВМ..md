@@ -24,9 +24,9 @@
           `Move-VM -VM $VM_NAME -Destination $hostname_dest -Datastore $datastore_dest`
 где $VM_NAME, переменная цикла, пробегающая по всем ВМ хоста не отработает. <br/>
 Все оказывается намного проще: <br/>
-1. Сохраняем все ВМ в переменную. 
+1. Сохраняем все ВМ в переменную. <br/>
  **`$vms_host=Get-VMHost -Name $hostname_source |GET-VM `**
-2. Используя конвеер передает эти значения на вход командлету.
+2. Используя конвеер передает эти значения на вход командлету.<br/>
  **` Get-VM -Name  $vms_host | Move-VM -Destination $hostname_dest -Datastore $datastore_dest`**
 
 

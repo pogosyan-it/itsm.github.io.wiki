@@ -17,7 +17,17 @@
 
 **`Get-VM | Where {($_.VMHost.Name -eq "HOST_NAME") -and ($_.powerstate -eq 'PoweredOn')}|Select Name |export-csv .\VM_List.csv`**
 Команда, экспортирует в csv файл все ВМ работающие на хосте с именем HOST_NAME. <br/>
-Далее, в цикле читаем файл VM_List.csv и для каждого значения переменной цикла осуществляем миграцию ВМ.
+Этот файл понадобиться когда, чтобы все ВМ вернуть на место после того как обновление хоста будет завершено.
+<br/>
+Очень важно понять, что результатом выполнения команд в PWSH являются не значения типа string, а объекты, поэтому 
+командлет
+          `Move-VM -VM $VM_NAME -Destination $hostname_dest -Datastore $datastore_dest`
+где $VM_NAME, переменная цикла, пробегающая по всем ВМ хоста не отработает. <br/>
+Все оказывается намного проще: <br/>
+1. Сохраняем все ВМ в переменную. 
+ **`$vms_host=Get-VMHost -Name $hostname_source |GET-VM `**
+2. Используя конвеер передает эти значения на вход командлету.
+ **` Get-VM -Name  $vms_host | Move-VM -Destination $hostname_dest -Datastore $datastore_dest`**
 
 
 

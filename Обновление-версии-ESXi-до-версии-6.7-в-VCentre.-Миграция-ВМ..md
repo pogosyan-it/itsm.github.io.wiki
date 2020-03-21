@@ -34,9 +34,9 @@
 **`$hostname = "host_name"`** <br/>
 **`$datastore = "datastore_name"`**<br/>
 **`foreach($VM in Get-Content ./files/VM_Local.txt)` <br/>**
-    **`{`**
-        **Get-VM -Name $VM | Move-VM -Destination $hostname -Datastore $datastore`**
-    **`}`** <br/>
+    **`{
+        **Get-VM -Name $VM | Move-VM -Destination $hostname -Datastore $datastore
+       }`** <br/>
 
 
 

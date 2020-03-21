@@ -21,7 +21,7 @@
 <br/>
 Очень важно понять, что результатом выполнения команд в PWSH являются не значения типа string, а объекты, поэтому 
 командлет <br/>
-          `Move-VM -VM $VM_NAME -Destination $hostname_dest -Datastore $datastore_dest`
+          `Move-VM -VM $VM_NAME -Destination $hostname_dest -Datastore $datastore_dest` <br/>
 (где $VM_NAME, переменная цикла, пробегающая по всем ВМ хоста) не отработает. <br/>
 Можно конечно сделать следующим образом: <br/>
 1. Сохраняем все ВМ в переменную. <br/>

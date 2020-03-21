@@ -27,7 +27,7 @@
 1. Сохраняем все ВМ в переменную. <br/>
  **`$vms_host=Get-VMHost -Name $hostname_source |GET-VM `**
 2. Используя конвеер передает эти значения на вход командлету.<br/>
- **` Get-VM -Name  $vms_host | Move-VM -Destination $hostname_dest -Datastore $datastore_dest`**
+ **` Get-VM -Name  $vms_host | Move-VM -Destination $hostname_dest -Datastore $datastore_dest`** <br/>
 Но в таком случае старт миграции всех виртуальных машин произойдет одновременно, что может полностью забить канал и процесс затянется на длительное время.
 
 Поэтому, самым простым методом является построчное чтение файла VM_List.csv из (1):

@@ -1,7 +1,9 @@
 &nbsp;&nbsp;&nbsp; С появлением NVMe дисков возникла проблема — новые сервера такие как, например, 
-Lenovo серии SR 630, 650 и т.д и, наверно, сервера других брендов, оснащены RAIDконтроллером, который не поддерживает создание RAID массивов на базе этих дисков (см. рис.1 и 2) .<br/>
-[[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/nvme.png|alt=octocat]]
-[[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/raid.png|alt=octocat]]
+Lenovo серии SR 630, 650 и т.д и, наверно, сервера других брендов, оснащены RAID контроллероми, который не поддерживает создание RAID массивов на базе этих дисков (см. рис.1 и 2) .<br/>
+[[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/nvme.png|alt=octocat]]<br/>
+Рис.1 Список подключенных дисков на сервере LENOVO SR650<br/>
+[[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/raid.png|alt=octocat]]<br/>
+Рис.2 Конфигуратор RAID контроллеров.<br/>
 
 
 В результате, если на сервер не планируется ставить какой нибудь гипервизор остается единственная возможность — создать софтовый рейд с помощью mdadm. Если же мы хотим этот сервер интегрировать в инфраструктуру VMWare — добавить хост в Vcentre нам утилита dmadm не поможет (разве что если в ESXi  каким-то образом установить mdadm )— дисковая подсистема будет недоступна  для использования в vCentre. 

@@ -45,5 +45,5 @@ Esos_VM_Name - имя ВМ с ESoS на борту. <br/>
      Hosts --> Add Initiator <br/>
    Имя выбрать отличное от Target : Device Group (e.g. iqn.2019-06.ru.yourdomen:esx-m1-sas) <br/>
  ж) Настроить вкладку System (IP, MAil ..)<br/>
-    IP адрес должен быть в Menegement Network хоста с ESXi на борту. <br/>
+    IP адрес должен быть в Management Network хоста с ESXi на борту. <br/>
   

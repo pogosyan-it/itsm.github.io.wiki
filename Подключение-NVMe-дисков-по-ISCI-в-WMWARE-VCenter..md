@@ -27,23 +27,23 @@ Lenovo серии SR 630, 650 и т.д и, наверно, сервера дру
 Esos_VM_Name - имя ВМ с ESoS на борту. <br/>
 **Этап 3.** <br/>
 Создаем софтовый RAID нужного вам типа (рис. 3): <br/>
-
+ a) Создание Raid массива - Вкладка Software Raid.  <br/>
+    Выбираем нужный тип райд массива и создаем его.  <br/>
 [[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/ESoS.png|alt=octocat]]<br/>
-a) Создание Raid массива - Вкладка Software Raid.
-    Выбираем нужный тип райд массива и создаем его.
-б) Создать Target и его активировать:
-  Target--> Add iSCSI target
-  (e.g. iqn-19.06.yourdomen.ru.esos.k7.sas)
-   Target--> active
-в) Инициализация дискового пространства:
-    Device --> Add Device --> vdisk_blockio
-г) Создание группы:
-    Host --> Add Group (e.g. esos.k7.sas)
-д) Привязать созданный диск к группе:
-     Device--> Map to Host Group
-e) Создать инициатора:
-   Hosts --> Add Initiator
-   Имя выбрать отличное от Target : Device Group (e.g. iqn.2019-06.ru.yourdomen:esx-k7-sas)
-Ж) Настроить вкладку System (IP, MAil ..)
-  IP адрес должен быть в Menegement Network хоста с ESXi на борту.
+
+ б) Создать Target и его активировать:  <br/>
+  Target--> Add iSCSI target <br/>
+  (e.g. iqn-19.06.yourdomen.ru.esos.m1.sas) <br/>
+   Target--> active <br/>
+ в) Инициализация дискового пространства: <br/>
+     Device --> Add Device --> vdisk_blockio <br/>
+ г) Создание группы: <br/>
+     Host --> Add Group (e.g. esos.m1.sas) <br/>
+ д) Привязать созданный диск к группе: <br/>
+     Device--> Map to Host Group <br/>
+ e) Создать инициатора: <br/>
+     Hosts --> Add Initiator <br/>
+   Имя выбрать отличное от Target : Device Group (e.g. iqn.2019-06.ru.yourdomen:esx-m1-sas) <br/>
+ ж) Настроить вкладку System (IP, MAil ..)<br/>
+    IP адрес должен быть в Menegement Network хоста с ESXi на борту. <br/>
   

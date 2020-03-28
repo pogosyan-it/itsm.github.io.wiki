@@ -25,5 +25,9 @@ Lenovo серии SR 630, 650 и т.д и, наверно, сервера дру
 где NVMe_name_1 имя  NVMe диска 
 (в моем случае было t10.ATA_____ThinkSystem_M.2_VD______________________7b7dcb17caf4001000000000),
 Esos_VM_Name - имя ВМ с ESoS на борту. 
+**Этап 3.** <br/>
+Создаем софтовый RAID нужного вам типа (рис. 3): <br/>
+
+[[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/ESoS.png|alt=octocat]]<br/>
 
   

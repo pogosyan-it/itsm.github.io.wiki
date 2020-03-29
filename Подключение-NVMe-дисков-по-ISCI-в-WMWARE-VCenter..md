@@ -46,4 +46,18 @@ Esos_VM_Name - имя ВМ с ESoS на борту. <br/>
    Имя выбрать отличное от Target : Device Group (e.g. iqn.2019-06.ru.yourdomen:esx-m1-sas) <br/>
  ж) Настроить вкладку System (IP, MAil ..)<br/>
     IP адрес должен быть в Management Network хоста с ESXi на борту. <br/>
+**Этап 4.** <br/>
+Остается последний штрих - подключение дисков в VCenter. Для этого необходимо провести следующие монипуляции: <br/> 
+  a) Необходимо добавить iSCSI адаптер в конфигурации хоста:<br/>
+     Host_Name --&gt; Configure --&gt; Storage Adapters --&gt; &quot;+&quot; --&gt; Software iSCSI adapter <br/>
+  б) Настроить адаптер:<br/>
+    б1) Прописать имя совпадающее с именем Инициатора из пункта 2е). <br/>
+        Properties --&gt; EDIT (e.g. iqn.2019-06.ru.yourdomen:esx-m1-sas) <br/>
+    б2) Прописать iSCSI сервер (IP адрес ESoS) <br/>
+        Target -&gt; Dinamic Discovery (IP:port) по умолчанию порт 3260 <br/>
+        Target -&gt; Static Discovery так же прописать IP:порт <br/>
+**и самое главное - ИМЯ СЕРВЕРА. ИМЯ должно совпадать с названием TARGET пункта 2б)** <br/>
+
+После чего, если все сделано верно и я ничего не упустил, все должно подключиться - статус iSCSI должен поменяться на ONLINE. Далее переходим во вкладку Data Stores и добавляем только-что появившийся диск.
+
   

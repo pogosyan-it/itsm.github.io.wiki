@@ -33,7 +33,7 @@ Esos_VM_Name - имя ВМ с ESoS на борту. <br/>
 
  б) Создать Target и его активировать:  <br/>
   Target--> Add iSCSI target <br/>
-  (e.g. iqn-19.06.yourdomen.ru.esos.m1.sas) <br/>
+  **(e.g. iqn-19.06.yourdomen.ru.esos.m1.sas)** <br/>
    Target--> active <br/>
  в) Инициализация дискового пространства: <br/>
      Device --> Add Device --> vdisk_blockio <br/>
@@ -56,7 +56,7 @@ Esos_VM_Name - имя ВМ с ESoS на борту. <br/>
     б2) Прописать iSCSI сервер (IP адрес ESoS) <br/>
         Target -&gt; Dinamic Discovery (IP:port) по умолчанию порт 3260 <br/>
         Target -&gt; Static Discovery так же прописать IP:порт <br/>
-**и самое главное - ИМЯ СЕРВЕРА. ИМЯ должно совпадать с названием TARGET пункта 2б)** <br/>
+**и самое главное прописать имя сервера, которое должно совпадать с названием TARGET пункта 2б)** <br/>
 
 После чего, если все сделано верно и я ничего не упустил, все должно подключиться - статус iSCSI должен поменяться на ONLINE. Далее переходим во вкладку Data Stores и добавляем только-что появившийся диск.
 

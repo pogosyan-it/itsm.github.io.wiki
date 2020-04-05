@@ -5,8 +5,8 @@
 `Chekstate()                                                                      
    {                                                                           
       task=$(vim-cmd vmsvc/get.tasklist $id)                                            
-        if [ "$task" == "$pattern" ]; then                                           `
-          res="TRUE"
+        if [ "$task" == "$pattern" ]; then`                                           `
+         `res="TRUE"
           echo $res 
           Movefiles
           log "Task completed!"

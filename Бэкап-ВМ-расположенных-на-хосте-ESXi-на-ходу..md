@@ -5,18 +5,18 @@
 
 `Chekstate()  <br/>                                                                            `
    `{       <br/>                                                                              `
-      `task=`vim-cmd vmsvc/get.tasklist $id` <br/>                                             `
+      `task=`vim-cmd vmsvc/get.tasklist $id`                                              `
                                                                                               
-      `if [ "$task" == "$pattern" ]; then  <br/>                                                `
-          `res="TRUE"`<br/> 
-          `echo $res`<br/> 
+      `if [ "$task" == "$pattern" ]; then                                                `
+          `res="TRUE"` 
+          `echo $res`
           `Movefiles`<br/> 
-          `log "Task completed!"`<br/> 
-        `else`<br/> 
+          `log "Task completed!"`
+        `else` 
 
-           `res="FALSE"`<br/> 
-           `echo $res`<br/> 
-           `WaitForcomplete`<br/> 
+           `res="FALSE"`
+           `echo $res`
+           `WaitForcomplete`
 
        `fi`
      `} `

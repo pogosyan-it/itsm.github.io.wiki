@@ -5,10 +5,10 @@
  `Chekstate()`  <br/>                                                                            
    `{`    <br/>                                                                                  
       `task=$(vim-cmd vmsvc/get.tasklist $id) `  <br/>     
-    &nbsp;&nbsp;   `if [ "$task" == "$pattern" ]; then`   <br/>                                     
-     &nbsp;&nbsp;&nbsp;   ` Movefiles`  <br/>
-      &nbsp;&nbsp;&nbsp;   `log "Task completed!"` <br/>
-        &nbsp;&nbsp;`else` <br/>
-          &nbsp;&nbsp;`WaitForcomplete` <br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;   `if [ "$task" == "$pattern" ]; then`   <br/>                                     
+     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   ` Movefiles`  <br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   `log "Task completed!"` <br/>
+       &nbsp;&nbsp; &nbsp;&nbsp;`else` <br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`WaitForcomplete` <br/>
        &nbsp;&nbsp; `fi `        <br/>                             
    `}`

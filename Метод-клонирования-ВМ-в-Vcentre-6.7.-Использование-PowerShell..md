@@ -43,8 +43,8 @@ Menu –> Polices and Profiles–> +NEW…
 
    `$VM = New-VM -Name $VMNAME["VM_$i"] -VM $SourceVM -VMHost $VMHOST -Datastore $DataStore -OSCustomizationSpec ClientSpec -Name file_name`
 
-Скрипт для клонирования Виртуальных Машин: <br/>
-https://github.com/pogosyan-it/itsm.github.io/blob/master/VM-Clone.ps1
+Скрипт для клонирования Виртуальных Машин выложен [тут.](https://github.com/pogosyan-it/itsm.github.io/blob/master/VM-Clone.ps1) : <br/>
+
 
 
  

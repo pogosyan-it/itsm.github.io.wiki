@@ -4,5 +4,16 @@
 &nbsp;&nbsp;&nbsp; Основной идеей скрипта заключается в том что перед началом бэкапа создается снапшот ВМ, после чего, как известно, все изменения пишутся не в vmdk файл жесткого диска, а в файл снапшота, после создания которого этот vmdk файл (жесткого диска ВМ) можно копировать.  Основным нюансом скрипта является функция `Chekstate()` которая проверяет окончание создания снапшота и только после этого запускается копирование: <br/>
  `Chekstate()`  <br/>                                                                            
    `{`    <br/>                                                                                  
-      `task=$(vim-cmd vmsvc/get.tasklist $id) `  <br/>                                          
+      `task=$(vim-cmd vmsvc/get.tasklist $id) `  <br/>     
+ if [ "$task" == "$pattern" ]; then                                       
+          echo $res
+          Movefiles
+          log "Task completed!"
+        else
+
+           res="FALSE"
+           echo $res
+           WaitForcomplete
+
+       fi                                     
    `}`

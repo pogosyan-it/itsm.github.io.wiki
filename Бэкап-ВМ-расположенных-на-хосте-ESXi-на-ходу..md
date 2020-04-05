@@ -7,17 +7,15 @@
   ` { `                                                                            
      <br/>  
       `task=$(vim-cmd vmsvc/get.tasklist $id)`                                            
-       if [ "$task" == "$pattern" ]; then                                                
+       `if [ "$task" == "$pattern" ]; then `                                               
           res="TRUE"
           echo $res
           Movefiles
           log "Task completed!"
         else
-
-           res="FALSE"
-           echo $res
-           WaitForcomplete
-
+          res="FALSE"
+          echo $res
+          WaitForcomplete
        fi
      }
 

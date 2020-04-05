@@ -6,7 +6,7 @@
    `{`                                                                           
       `task=$(vim-cmd vmsvc/get.tasklist $id)`                                            
        `if [ "$task" == "$pattern" ]; then`                                           `
-          res="TRUE"
+          `res="TRUE"
           echo $res 
           Movefiles
           log "Task completed!"

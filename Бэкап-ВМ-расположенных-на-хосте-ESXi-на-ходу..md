@@ -3,20 +3,19 @@
 &nbsp;&nbsp;&nbsp;  Так как на ESXi хосте нет cron-a и невозможно запускать по рассписанию скрипт бэкапа используем любую ВМ (назовем ее menegement_vm) с Linux-ом на борту и имеющую доступ к ESXi по SSH с авторизацией по ключу [шифрования](https://coretek.ru/faq/rukovodstva-administrirovanie/10/kak-nastroit-vhod-v-ssh-bez-parolja/34/). Так же доступ на бэкапный сервер тоже должен быть без пароля. <br/> 
 &nbsp;&nbsp;&nbsp; Основной идеей скрипта заключается в том что перед началом бэкапа создается снапшот ВМ, после чего, как известно, все изменения пишутся не в vmdk файл жесткого диска, а в файл снапшота, после создания которого этот vmdk файл (жесткого диска ВМ) можно копировать.  Основным нюансом скрипта является функция `Chekstate()` которая проверяет окончание создания снапшота и только после этого запускается копирование:
 
-`Chekstate()`   <br/>                                                                        
-  ` { `                                                                            
-     
-      `task=$(vim-cmd vmsvc/get.tasklist $id)`  <br/>                                            
-       `if [ "$task" == "$pattern" ]; then`     <br/>                                           `
-          `res="TRUE"` <br/>  
-          `echo $res` <br/>  
-          `Movefiles` <br/>  
-          `log "Task completed!"`<br/>  
-        `else` <br/>  
-          `res="FALSE"` <br/>  
-          `echo $res`<br/>  
-          `WaitForcomplete`<br/>  
-       `fi` <br/>  
-     `}`
+`Chekstate()                                                                      
+   {                                                                            
+      `task=$(vim-cmd vmsvc/get.tasklist $id)                                            
+        if [ "$task" == "$pattern" ]; then                                           `
+          res="TRUE"
+          echo $res 
+          Movefiles
+          log "Task completed!"
+        else
+          res="FALSE"   
+          echo $res 
+          WaitForcomplete
+       fi 
+   }`
 
 

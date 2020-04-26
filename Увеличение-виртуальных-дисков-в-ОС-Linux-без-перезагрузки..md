@@ -6,6 +6,6 @@ _**[0:0:0:0]**    cd/dvd  NECVMWar VMware IDE CDR00 1.00  **/dev/sr0** <br/>_
 _**[2:0:0:0]**    disk    VMware   Virtual disk     2.0   **/dev/sda**<br/>_
   _dir: **/sys/bus/scsi/devices/2:0:0:0**  <br/>_
 _**[2:0:1:0]**   disk    VMware   Virtual disk     2.0   **/dev/sdb** <br/>_
-  _dir: /sys/bus/scsi/devices/2:0:1:0  <br/>_
+  _dir: **/sys/bus/scsi/devices/2:0:1:0**  <br/>_
 _**[2:0:2:0]**    disk    VMware   Virtual disk     2.0   **/dev/sdc** <br/>_
  

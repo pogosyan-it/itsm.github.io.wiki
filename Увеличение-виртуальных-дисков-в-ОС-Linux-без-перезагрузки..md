@@ -2,10 +2,10 @@
 Сперва необходимо определить путь к файлу контроллера отвечающего за выбранный физ. диск
 `lsscsi -v` <br/>
 _**[0:0:0:0]**    cd/dvd  NECVMWar VMware IDE CDR00 1.00  **/dev/sr0** <br/>_
-  _dir: **/sys/bus/scsi/devices/0:0:0:0**  [/sys/devices/pci0000:00/0000:00:07.1/ata1/host0/target0:0:0/0:0:0:0] <br/>_
+  _dir: **/sys/bus/scsi/devices/0:0:0:0**  <br/>_
 _**[2:0:0:0]**    disk    VMware   Virtual disk     2.0   **/dev/sda**<br/>_
-  _dir: **/sys/bus/scsi/devices/2:0:0:0**  [/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/host2/target2:0:0/2:0:0:0] <br/>_
+  _dir: **/sys/bus/scsi/devices/2:0:0:0**  <br/>_
 _**[2:0:1:0]**   disk    VMware   Virtual disk     2.0   **/dev/sdb** <br/>_
-  _dir: /sys/bus/scsi/devices/2:0:1:0  [/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/host2/target2:0:1/2:0:1:0] <br/>_
+  _dir: /sys/bus/scsi/devices/2:0:1:0  <br/>_
 _**[2:0:2:0]**    disk    VMware   Virtual disk     2.0   **/dev/sdc** <br/>_
  

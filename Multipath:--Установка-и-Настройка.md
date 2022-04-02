@@ -24,7 +24,7 @@ a)   Раздел Defaults - создается автоматически и с
 `}`<br/>
 
 г) Очень важной секцией является секция [devices](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/5/html/dm_multipath/config_file_devices), в которой описываются, согласно рекомендациям вендора, основные параметры СХД с которого презентуются луны на сервер. В [статье](https://confluence.mts.ru/pages/viewpage.action?pageId=103949235) приведена  стандартная конфигурация, секции devices для HUAWEI. <br/>
-&nbsp;&nbsp;&nbsp;Тут очень важно отметить, что для линейки HUAWEI DORADO 6000,  с вышеупомянутым конфигом в выводе команды `multipath -ll` будем получать ошибку `alua not supported` - [ALUA](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/5/html/dm_multipath/config_file_devices)] (Asymmetric Logical Units Access): протокол, используемый для управления путями и доступом к LUNам. Для массивов которые не поддерживают ассиметричный доступ, необходимо в devices [добавить](https://access.redhat.com/solutions/3544911): <br/>
+&nbsp;&nbsp;&nbsp;Тут очень важно отметить, что с таким конфигом, для линейки HUAWEI DORADO 6000, в выводе команды `multipath -ll` будем получать ошибку `alua not supported` - [ALUA](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/5/html/dm_multipath/config_file_devices)] (Asymmetric Logical Units Access): протокол, используемый для управления путями и доступом к LUNам. Для массивов которые не поддерживают ассиметричный доступ, необходимо в devices [добавить](https://access.redhat.com/solutions/3544911): <br/>
    `device {` 
  >>       vendor "HUAWEI"
  >>       product "XSG1" 

@@ -11,9 +11,9 @@ a) Раздел Defaults - создается автоматически и со
 `}`<br/>
 `find_multipaths` -параметр автоматической настройки, создает устройство если существует по крайней мере два пути с одним и тем же WWID, не указанных в списке исключений. <br/>
 б) [Blacklist](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/dm_multipath/config_file_blacklist) - раздел в котором прописываются все типы устройств, которые исключены из мультипасинга, например локальные диски: <br/>
-   `blacklist {` <br/>
- >>       devnode "^(ram|raw|loop|fd|md|dm-|sr|scd|st)[0-9]*"<br/>
- >>       devnode "^hd[a-z]" <br/>
+   `blacklist {` 
+ >>       devnode "^(ram|raw|loop|fd|md|dm-|sr|scd|st)[0-9]*"
+ >>       devnode "^hd[a-z]" 
  `}`<br/>
 г) blacklist_exceptions - секция в которой указаны исключения из блэклиста, обычно туда прописывают все wwid лунов: <br/>
 `blacklist_exceptions {` <br/>

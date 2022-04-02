@@ -23,11 +23,11 @@ a) Раздел Defaults - создается автоматически и со
 Тут очень важно отметить, что для линейки HUAWEI DORADO 6000, в выводе команды `multipath -ll` будем получать ошибку `alua not supported`. <br/>
 Asymmetric Logical Units Access ([ALUA](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/5/html/dm_multipath/config_file_devices)]): протокол, используемый для управления путями к LUNам и доступа к LUNам в массиве с асимметричным доступом. Для массивов которые не поддерживают ассиметричный доступ, необходимо в devices [добавить](https://access.redhat.com/solutions/3544911): <br/>
  `device {`<br/>
-    >>    vendor "HUAWEI"<br/>
-    >>    product "XSG1"<br/>
-    >>    path_grouping_policy "multibus"<br/>
-    >>    prio "const"<br/>
-    >>    path_checker "tur"<br/>
-    >>    failback immediate<br/>
+ >>    vendor "HUAWEI"<br/>
+ >>    product "XSG1"<br/>
+ >>    path_grouping_policy "multibus"<br/>
+ >>    prio "const"<br/>
+ >>    path_checker "tur"<br/>
+ >>    failback immediate<br/>
   `}`<br/>
 kljhmnlkjlkj

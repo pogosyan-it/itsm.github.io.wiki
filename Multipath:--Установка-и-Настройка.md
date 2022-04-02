@@ -15,3 +15,7 @@ a) Раздел Defaults - создается автоматически и со
         `devnode "^(ram|raw|loop|fd|md|dm-|sr|scd|st)[0-9]*"`<br/>
         `devnode "^hd[a-z]"` <br/>
 `}`<br/>
+г) blacklist_exceptions - секция в которой указаны исключения из блэклиста, обычно туда прописывают все wwid лунов: <br/>
+`blacklist_exceptions {` <br/>
+`wwid "620ab4810005715fab2f015000000012"` <br/>
+`}`<br/>

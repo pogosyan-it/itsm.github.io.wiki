@@ -6,7 +6,7 @@ Multipath — способ доступа к устройству массово
 Разделы конфигурационного файла `multipath.conf`: <br/>
 a) Раздел Defaults - создается автоматически и содержит следующие параметры: <br/>
 `defaults {
-        find_multipaths yes
-        user_friendly_names yes
+        find_multipaths yes <br/>
+        user_friendly_names yes <br/>
 }`<br/>
 

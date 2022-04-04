@@ -48,4 +48,9 @@ a)   Раздел Defaults - создается автоматически и с
 `systemctl start|reload multipathd.service`<br/>
 `systemctl enable multipathd.service`<br/>
 
-## Создание ASM из multipath-устройств.
+## ASM (Automatic Storage Management) на базе multipath-устройств.
+Как известно, бд oracle может использовать сырые диски, т.е. диски без какой либо ФС. Приведу пошаговую инструкцию по созданию ASM дисков:
+1. Добавляем wwn-ы лунов в секцию `blacklist_exceptions` файла multipath.conf и прописываем соответствующие алиасы в файл multipath.conf или bindings (в зависимости от того, куда изначально были прописаны алиасы на сервере). <br/>
+2. Перезапускаем сервис <br/>
+blacklist_exceptions <br/>
+3. Чтобы система увидела вновь подключенные луны, необходимо запустить rescan:

@@ -33,3 +33,17 @@ a)   Раздел Defaults - создается автоматически и с
  >>       path_checker "tur"
  >>       failback immediate
  `}`<br/>
+д) В Секции `multipaths` прописываются алиасы WWN-ов, если не создавать алиасов, по по умолчанию имена лунов будут иметь вид: `mpatha, mpathb...`. <br/>
+
+  `multipaths {` 
+ >>       multipath {
+ >>       wwid  360060160215042002fc282fb7434eb11 
+ >>       alias   LUN_NAME
+ >>       }
+ `}`<br/>
+
+Алиасы так же могут быть прописаны в файле `/etc/bindings`. <br/>
+
+После создания конфига, необходимо запустить сервис (если уже запущен, то подгрузить изменения) и добавить его в автозагрузку:<br/>
+`systemctl start|reload multipathd.service`<br/>
+`systemctl enable multipathd.service`<br/>

@@ -47,3 +47,5 @@ a)   Раздел Defaults - создается автоматически и с
 После создания конфига, необходимо запустить сервис (если уже запущен, то подгрузить изменения) и добавить его в автозагрузку:<br/>
 `systemctl start|reload multipathd.service`<br/>
 `systemctl enable multipathd.service`<br/>
+
+## Создание ASM из multipath-устройств.

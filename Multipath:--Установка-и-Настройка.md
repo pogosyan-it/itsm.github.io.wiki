@@ -54,8 +54,7 @@ a)   Раздел Defaults - создается автоматически и с
 2. Подгружаем изменения в конфиге <br/>
 `systemctl reload multipathd.service` <br/>
 3. Чтобы система увидела вновь подключенные луны, необходимо запустить rescan:<br/>
-`./rescan-scsi-bus.sh`<br/>
-- скрипт входящий в пакет sg3_utils<br/>
+`./rescan-scsi-bus.sh` - скрипт входящий в пакет sg3_utils <br/>
 4. Проверяем нет ли каких-то ошибок в выводе `multipath -v3`, после чего команда<br/>
 `multipath -ll LUN_NAME`<br/>
 Отобразит все пути к луну LUN_NAME с соответствующим wwid, внесенным в файл multipath.conf (пункт 1)<br/>

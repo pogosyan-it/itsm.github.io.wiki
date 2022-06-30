@@ -22,3 +22,11 @@ is set? (Choose two.) <br/>
 b. /etc/bashrc <br/>
 **c. ~/.bash_profile** for current users (in Ubuntu  ~/.profile ) <br/>
 d. ~/.bashrc <br/>
+
+3. A user wants to remove her complete history. Which of the following <br/>
+approaches would do that? <br/>
+a. **Remove the ~/.bash_history file and type history -c**. <br/>
+b. Type history -c. <br/>
+c. Remove the ~/.bash_history file. <br/>
+d. Type history -c and close the current shell <br/>
+

@@ -7,7 +7,7 @@ a. 1&2> file
 c. >1&2 file
 d. 1>2& file
 
-2>&1                  Redirects STDERR to the same destination as STDOUT. Notice that <\br>
-                      this has to be used in combination with normal output redirection, as <\br>
+2>&1                  Redirects STDERR to the same destination as STDOUT. Notice that </br>
+                      this has to be used in combination with normal output redirection, as </br>
                       in ls whuhiu > errout 2>&1. <\br> 
 < (same as 0<)        Redirects STDIN.<\br>

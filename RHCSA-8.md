@@ -13,3 +13,12 @@ d. 1>2& file  <br/>
                 in ls whuhiu > errout 2>&1.
 < (same as 0<)  Redirects STDIN.
 </pre>
+
+
+2. You are looking for a variable that is set in a Bash login shell for all users. <br/>
+Which of the following files is the most   likely location where this variable <br/>
+is set? (Choose two.) <br/>
+**a. /etc/profile**    for all users <br/>
+b. /etc/bashrc <br/>
+**c. ~/.bash_profile** for current users (in Ubuntu  ~/.profile ) <br/>
+d. ~/.bashrc <br/>

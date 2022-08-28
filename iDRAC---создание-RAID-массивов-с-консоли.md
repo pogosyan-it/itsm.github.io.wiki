@@ -2,7 +2,8 @@
 &nbsp;&nbsp;&nbsp; В данной статье рассмотрим настройку рэйд массивов с помощью утилиты racadm командной стройки idrac. В принципе настолько понятный help, что особой необходимости создания каких-то руководств нет, все-же не лишним будет иметь под рукой несколько базовых команд, для дальнейшей автоматизации настройки большого количества серверов. <br/>
 1. Список дисков с указанием их размера: <br/>
 `racadm storage get pdisks -o -p size` <br/>
-2. Если необходимо вывести все доступные параметры дисков - `racadm storage get pdisks -o`:
+2. Если необходимо вывести все доступные параметры дисков: 
+ `racadm storage get pdisks -o`: <br/>
 Disk.Bay.17:Enclosure.Internal.0-1:RAID.Slot.3-1 <br/>
    Status                           = Ok <br/>
    DeviceDescription                = Disk 17 in Backplane 1 of RAID Controller in Slot 3 <br/>

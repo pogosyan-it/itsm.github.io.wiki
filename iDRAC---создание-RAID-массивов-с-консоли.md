@@ -4,8 +4,7 @@
 `racadm storage get pdisks -o -p size` <br/>
 2. Если необходимо вывести все доступные параметры дисков: 
  `racadm storage get pdisks -o`: <br/>
-<details>
-<summary> storage parameters </summary>
+<details>parameters list </summary>
 <!--                            ^ this / is missing -->
 Status                           = Ok <br/>
    DeviceDescription                = Disk 17 in Backplane 1 of RAID Controller in Slot 3 <br/>
@@ -26,3 +25,7 @@ Status                           = Ok <br/>
 
 3. Если же нужно вывести только размер и, к примеру, серийный номер, то команда будет иметь вид:  <br/>
 `racadm storage get pdisks -o -p size,serialnumber` <br/>
+
+4. Чтобы диск был виден в ОС, необходимо создать raid0 из одного диска: <br/>
+ `storage createvd:RAID.Slot.3-1 -rl r0 -pdkey:Disk.Bay.1:Enclosure.Internal.0-1:RAID.Slot.3-1`    см. help `racadm storage help createvd` <br/>
+  

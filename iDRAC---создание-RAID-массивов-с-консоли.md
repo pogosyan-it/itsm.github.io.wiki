@@ -4,7 +4,6 @@
 `racadm storage get pdisks -o -p size` <br/>
 2. Если необходимо вывести все доступные параметры дисков: 
  `racadm storage get pdisks -o`: <br/>
-  
 <details>
 <summary> storage parameters </summary>
 <!--                            ^ this / is missing -->
@@ -24,3 +23,4 @@ Status                           = Ok <br/>
    PartNumber                       = PH0DK7C9TB20015K23Y7A02 <br/>
    NegotiatedSpeed                  = 12.0 Gb/s <br/>  
 </details>
+

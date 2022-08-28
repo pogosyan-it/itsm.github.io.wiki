@@ -23,4 +23,5 @@ Status                           = Ok <br/>
    PartNumber                       = PH0DK7C9TB20015K23Y7A02 <br/>
    NegotiatedSpeed                  = 12.0 Gb/s <br/>  
 </details>
-
+Если же нужно вывести только размер и, к примеру, серийный номер, то команда будет иметь вид:  <br/>
+`racadm storage get pdisks -o -p size,serialnumber` <br/>

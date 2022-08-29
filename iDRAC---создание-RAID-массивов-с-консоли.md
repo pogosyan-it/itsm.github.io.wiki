@@ -27,5 +27,7 @@ Status                           = Ok <br/>
 `racadm storage get pdisks -o -p size,serialnumber` <br/>
 
 4. Чтобы диск был виден в ОС, необходимо создать raid0 из одного диска: <br/>
- `storage createvd:RAID.Slot.3-1 -rl r0 -pdkey:Disk.Bay.1:Enclosure.Internal.0-1:RAID.Slot.3-1`    см. help `racadm storage help createvd` <br/>
+ `storage createvd:RAID.Slot.3-1 -rl r0 -pdkey:Disk.Bay.1:Enclosure.Internal.0-1:RAID.Slot.3-1`   <br/>
+  см. help `racadm storage help createvd` <br/>
+5. 
   

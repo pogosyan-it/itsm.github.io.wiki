@@ -21,6 +21,10 @@
 4. Дале запускаем плейбук: <br/>
   **`ansible-playbook playbook.yml --ask-vault-pass`** <br/>
 При запуске попросит ввести пароль, колторый был введен при создании файла `cred` (см. пункт 1). <br/>
+5. Можно сделать так, чтобы не приходилось вводить пароль от vault-файла. Для этого сперва нужно создать зашифрованный плейбук: <br/>
+`ansible-vault create playbook.yml`  <br/>
+затем, пароль от vault файла поместить в текстовый файл vault_pass.txt и дать права ему `root:root 600`. После чего запустить командой: <br/>
+**`ansible-playbook --vault-password-file=vault_pass.txt playbook.yml`**
 
 
 

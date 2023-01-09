@@ -16,7 +16,7 @@
    `- hosts: all` <br/>
   `gather_facts: true` <br/>
   **`vars_files:`** <br/>
-    **`- cred`** <br/>
+&nbsp;&nbsp;&nbsp;    **`- cred`** <br/>
 
 4. Дале запускаем плейбук: <br/>
   **`ansible-playbook playbook.yml --ask-vault-pass`** <br/>

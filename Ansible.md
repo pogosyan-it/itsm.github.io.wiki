@@ -2,6 +2,17 @@
 1. [Установка](#install)
 2. [Ad-hoc commands](#adhoc)
 3. [Ansible-vault](#vault)
+## Установка <a name="install"></a>
+Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
+1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
+2. echo "ansible ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/ansible <br/>
+3. Для настройки доступа к хостам с ansible-сервера по ключам, сгенерируем и разольем их по всему списку хостов: <br/>
+  `su - ansible; ssh-keygen; ssh-copy-id host1; ssh-copy-id host2; ...` <br/>
+4. `su -; yum install python3-pip` <br/>
+5. `alternatives --set python /usr/bin/python3` <br/>
+6. `su - ansible`; pip3 install ansible --user <br/>
+7. `ansible -version` <br/>
+
 ## Ansible-vault <a name="vault"></a>
 &nbsp;&nbsp;&nbsp; Для хранения паролей аутентификации в плейбуках необходимо использовать шифрование. Для этой цели существует Ansible-Vault. Кратко опишем использование шифрованных паролей при выполении плейбуков: <br/>
 1. Создаем файл с логином и паролем для доступа к хосту: <br/>
@@ -30,6 +41,3 @@
 `ansible-vault create playbook.yml`  <br/>
 затем, пароль от vault файла поместить в текстовый файл vault_pass.txt и дать права ему `root:root 600`. После чего запустить командой: <br/>
 **`ansible-playbook --vault-password-file=vault_pass.txt playbook.yml`**
-
-
-

@@ -22,7 +22,7 @@
 `ansible-doc -l` <br/>
 найти в списке нужный модуль и получить развернутую справку по ее использованию: <br/>
 `ansible-doc shell` <br/>
-В ( * ) inventory - файл со списоком хостов, который имеет следующий вид: <br/>
+В ( * ) inventory - файл [[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/inventory|alt=octocat]] со списоком хостов, который имеет следующий вид: <br/>
 [lamp] <br/>
 host1 <br/>
 

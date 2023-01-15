@@ -22,7 +22,7 @@
 `ansible-doc -l` <br/>
 найти в списке нужный модуль и получить развернутую справку по ее использованию: <br/>
 `ansible-doc shell` <br/>
-В ( * ) inventory - файл [[https://raw.githubusercontent.com/pogosyan-it/itsm.github.io/master/inventory]] со списоком хостов, который имеет следующий вид: <br/>
+В ( * ) inventory - [файл](https://github.com/pogosyan-it/itsm.github.io/blob/master/inventory) со списоком хостов, который имеет следующий вид: <br/>
 [lamp] <br/>
 host1 <br/>
 
@@ -34,9 +34,12 @@ lamp <br/>
 fileservers <br/>
 
 [all:vars] <br/>
-
 ansible_connection = ssh <br/>
 ansible_user = vagrant <br/>
+
+В файле inventory в квадратных скобках указываются группы хостов, к которым можно напрямую обращаться в командах ( * ) ( ** ) заменим all на имя группы. Еще команда требует повышения прав, то тогда она будет выглядить следующим образом: <br/>
+`ansible lamp -m command -a "/sbin/reboot" -u user --become --ask-become-pass` <br/>
+user должен принадлежать группе sudoers.
 
 ## Ansible-vault <a name="vault"></a>
 &nbsp;&nbsp;&nbsp; Для хранения паролей аутентификации в плейбуках необходимо использовать шифрование. Для этой цели существует Ansible-Vault. Кратко опишем использование шифрованных паролей при выполении плейбуков: <br/>

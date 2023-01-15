@@ -36,6 +36,7 @@ fileservers <br/>
 [all:vars] <br/>
 ansible_connection = ssh <br/>
 ansible_user = vagrant <br/>
+ansible_ssh_pass = vagrant <br/>
 
 В файле inventory в квадратных скобках указываются группы хостов, к которым можно напрямую обращаться в командах ( * ) ( ** ) заменим all на имя группы. Еще команда требует повышения прав, то тогда она будет выглядить следующим образом: <br/>
 `ansible lamp -m command -a "/sbin/reboot" -u user --become --ask-become-pass` <br/>

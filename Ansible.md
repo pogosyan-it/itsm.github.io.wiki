@@ -118,7 +118,7 @@ user должен принадлежать группе sudoers.
 `- name: My target` <br/>
 &nbsp;&nbsp;&nbsp;  `become: true`  <br/>
 &nbsp;&nbsp;&nbsp;  `hosts: all` <br/>
-&nbsp;&nbsp;&nbsp;  <br/>`vars_files: vars/main.yml`**  <br/>
+&nbsp;&nbsp;&nbsp;  **`vars_files: vars/main.yml`**  <br/>
 
 
 

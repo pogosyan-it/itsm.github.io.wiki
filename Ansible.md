@@ -120,5 +120,11 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp;  `hosts: all` <br/>
 &nbsp;&nbsp;&nbsp;  **`vars_files: vars/main.yml`**  <br/>
 
+Обращаться к переменным нужно в разделе tasks, следующим образом:
+&nbsp;&nbsp;&nbsp; `tasks:`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_ad_new  }}`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_ad_new }}"`
+
 
 

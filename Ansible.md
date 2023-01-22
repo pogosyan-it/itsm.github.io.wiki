@@ -120,7 +120,7 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp;  `hosts: all` <br/>
 &nbsp;&nbsp;&nbsp;  **`vars_files: vars/main.yml`**  <br/>
 
-Обращаться к переменным нужно в разделе tasks, следующим образом:
+Обращаться к переменным нужно в разделе tasks, следующим образом: <br/>
 &nbsp;&nbsp;&nbsp; `tasks:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_name_1  }}` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>

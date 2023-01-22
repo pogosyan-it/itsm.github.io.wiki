@@ -115,10 +115,10 @@ user должен принадлежать группе sudoers.
 `user_name_2: 'user2'` <br/>
 И в самом плейбуке указывать путь к файлу с переменными: <br/>
 `---` <br/>
-`- name: My target  <br/>
-&nbsp;&nbsp;&nbsp;  `become: true` <br/>
+`- name: My target` <br/>
+&nbsp;&nbsp;&nbsp;  `become: true`  <br/>
 &nbsp;&nbsp;&nbsp;  `hosts: all` <br/>
-&nbsp;&nbsp;&nbsp;  `vars_files: vars/main.yml` <br/>
+&nbsp;&nbsp;&nbsp;  `**vars_files: vars/main.yml**`  <br/>
 
 
 

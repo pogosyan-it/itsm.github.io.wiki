@@ -122,9 +122,9 @@ user должен принадлежать группе sudoers.
 
 Обращаться к переменным нужно в разделе tasks, следующим образом:
 &nbsp;&nbsp;&nbsp; `tasks:` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_ad_new  }}` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_name_1  }}` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_ad_new }}"` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
 
 
 

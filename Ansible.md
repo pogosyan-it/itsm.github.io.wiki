@@ -3,6 +3,7 @@
 2. [Ad-hoc commands](#adhoc)
 3. [Ansible-vault](#vault)
 4. [Variables](#vars)
+5. [Arrays](#array)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -16,9 +17,9 @@
 
 ## Ad-hoc commands <a name="adhoc"></a>
 Эти команды удобны тем, что можно сразу решить какую-то простую задачу, связанную с рутинными процедурами на большом количестве сервером, например проверить доступность этих хостов или получить список версий операционных систему. Например проверить доступность можнос следующим образом: <br/>
-`ansible -i inventory all -m ping`  (*)<br/>
+**`ansible -i inventory all -m ping`**  (*)<br/>
 или запустить какую-нибудь команду bash: <br/>
-`ansible all -m shell -a 'cat /etc/passwd'` (**) <br/>
+**`ansible all -m shell -a 'cat /etc/passwd'`** (**) <br/>
 Ключ -m или `--module-name` указывает какой именно модуль необходимо использовать для выполнения команды.
 **Полный список всех молдулей можно получить следующим образом:**<br/>
 **`ansible-doc -l`** <br/>
@@ -126,5 +127,6 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
 
+## Массивы <a name="arrays"></a>
 
 

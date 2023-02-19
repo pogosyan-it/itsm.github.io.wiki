@@ -128,5 +128,20 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
 
 ## Arrays <a name="array"></a>
+&nbsp;&nbsp;&nbsp; Массив в Ansible должен иметь структуру yml файла. Например рассмотрим файл в котором указаны пользователи user1, user2, user3 у которых домашняя директория находится в /home/user1, /home/user2 и /home/user3 соответственно и у всех задан shell = /bin/bash. Тогда файл с массивом должен выглядеть следующим образом: <br/>
+users:
+  user1:
+    username: user1
+    homedir: /home/user1
+    shell: /bin/bash
+  user2:
+    username: user2
+    homedir: /home/lisa
+    shell: /bin/bash
+  user3:
+    username: user3
+    homedir: /home/user3
+    shell: /bin/bash
+
 
 

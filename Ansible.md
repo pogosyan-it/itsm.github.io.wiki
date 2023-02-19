@@ -142,6 +142,7 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `username: user3` <br/>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `homedir: /home/user3` <br/>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `shell: /bin/bash` <br/>
-А обращаться к ним нужно следующим образом: "User {{ users.linda.username }} has homedirectory {{ users.linda.homedir }} and shell {{ users.linda.shell }}"
-
+А обращаться к ним нужно следующим образом:  <br/>
+`"User {{ users.user1.username }} has homedirectory {{ users.user1.homedir }} and shell {{ users.user1.shell }}"`
+Откуда легко понять, что users - это название самого массива, user1 - название первой строки в этом массиве, а  username  homedir и shell это соответственно 1-й, 2-й и 3-й элементы 1-й строки массива. (если массив представить как 3-х мерную матрицу, то это будут соответственно `a_11`, `a_12` и `a_13`). 
 

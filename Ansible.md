@@ -142,6 +142,6 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `username: user3` <br/>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `homedir: /home/user3` <br/>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;    `shell: /bin/bash` <br/>
-
+А обращаться к ним нужно следующим образом: "User {{ users.linda.username }} has homedirectory {{ users.linda.homedir }} and shell {{ users.linda.shell }}"
 
 

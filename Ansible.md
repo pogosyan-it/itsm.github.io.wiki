@@ -127,6 +127,6 @@ user должен принадлежать группе sudoers.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
 
-## Массивы <a name="arrays"></a>
+## Arrays <a name="arrays"></a>
 
 

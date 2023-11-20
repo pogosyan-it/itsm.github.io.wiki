@@ -75,17 +75,17 @@ user должен принадлежать группе sudoers.
 **`ansible-playbook --vault-password-file=vault_pass.txt playbook.yml`**
 
    **Самый удобный способ использовать ansible-vault это шифровать только пароль, для этого достаточно выполнить следующие шаги:** <br/>
-1.  В проекте ansible создать папку `group_vars` в папке создать файл `all.yaml` <br/>
-2. `ansible-vault create password.yml`  <br/> 
-   Команда попросит ввести пароль, который нам понадобится для дешифрации содердимого файлы `password.yml`. После ввода пароля, откроется сам файл  <br/>
+a)  В проекте ansible создать папку `group_vars` в папке создать файл `all.yaml` <br/>
+b) `ansible-vault create password.yml`  <br/> 
+   Команда попросит ввести пароль, который нам понадобится для дешифрации содержимого файла `password.yml`. После ввода пароля, откроется сам файл  <br/>
    `password.yml` в который мы пропишем значение переменной `ansible_ssh_pass`. Сам пароль сохнаним в файл `vault_password.txt`<br/> 
    `echo 'your_vault_password' > vault_password.txt && chmod 400 vault_password.txt` <br/> 
-3. Содердимое файла password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел вид: <br/> 
+c) Содердимое файла password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел вид: <br/> 
 `ansible_ssh_pass: !vault |
   $ANSIBLE_VAULT;1.1;AES256
   37363536356530643831636364326330633164363631613365303662613636636261366264363835
   62383332313635386239653138633....`
-4. После чего команда ансибл пинг будет иметь вид: <br/> 
+d) После чего команда ансибл пинг будет иметь вид: <br/> 
    **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`**
 Сам инвентору можно посмотреть тут
     

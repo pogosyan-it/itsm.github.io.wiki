@@ -76,7 +76,9 @@ user должен принадлежать группе sudoers.
 
 Самый удобный способ использовать ansible-vault это шифровать только пароль, для этого достаточно выполнить следующие шаги: <br/>
 1.  В проекте ansible создать папку `group_vars` в папке создать файл `all.yaml` <br/>
-2. `ansible-vault create password.yml`  Команда попросит ввести пароль, который нам понадобится для дешифрации содердимого файлы password.yml. После ввода пароля, откроется сам файл password.yml в который мы пропишем пароль от ssh от хостов, входящих в наш инвентори. Сам пароль сохнаним в файл <br/> vault_password.txt:<br/> 
+2. `ansible-vault create password.yml`  <br/> 
+   Команда попросит ввести пароль, который нам понадобится для дешифрации содердимого файлы password.yml. После ввода пароля, откроется сам файл  <br/>
+   password.yml в который мы пропишем пароль от ssh от хостов, входящих в наш инвентори. Сам пароль сохнаним в файл <br/> vault_password.txt:<br/> 
   `echo 'your_vault_password' > vault_password.txt && chmod 400 vault_password.txt` <br/> 
 3. Содердимое файла password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел вид: <br/> 
 `ansible_ssh_pass: !vault |

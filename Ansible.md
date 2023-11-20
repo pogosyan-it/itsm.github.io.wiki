@@ -86,8 +86,8 @@ c) Содердимое password.yml скопируем в файл ./group_vars
   37363536356530643831636364326330633164363631613365303662613636636261366264363835
   62383332313635386239653138633....`
 d) После чего например команда ансибл пинг будет иметь вид: <br/> 
-   **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`**
-Сам инвентору можно посмотреть тут
+   **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`** <br/>
+Сам инвентору можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/inventory_new)
     
 
 ## Variables <a name="vars"></a>

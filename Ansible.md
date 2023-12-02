@@ -173,8 +173,15 @@ d) После чего например команда ансибл пинг б�
 `tasks:` <br/>
 &nbsp;&nbsp;&nbsp;  `- name: Check if file already exists`  <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   `command: ls /home/{{ user }}/myfile`   <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `register: fucken_file`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `register: file_exists`  <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `ignore_errors: yes`  <br/>
+
+Если же файл существует, плейбук выведет сообщение с помощью модуля debug:
+
+&nbsp;&nbsp;&nbsp;  `- name: show message if file exists`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   `debug`   <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `msg: The user file already exists.`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `when: file_exists is succeeded`  <br/>
  
 
 

@@ -170,11 +170,11 @@ d) После чего например команда ансибл пинг б�
 Можно также указать несколько условий с помощью операторов `and` и `or`. Для проверки вхождения символа или подстроки 
 в строку используются операторы `in` и `not`.  <br/>
 Рассмотрим простую задачу - создадим файл в каталоге пользователя в случае если этого файла еще нет. Если он есть выведем сообщение о том что файл существует. Проверка существования файла осуществляется с помощью команды ls и записывается в переменную file_exists: <br/>
-`tasks: <br/>
-    - name: Check if file already exists <br/>
-      command: ls /home/{{ user }}/myfile <br/>
-      register: fucken_file <br/>
-      ignore_errors: yes` <br/>
+`tasks: 
+    - name: Check if file already exists 
+      command: ls /home/{{ user }}/myfile 
+      register: fucken_file
+      ignore_errors: yes`
  
 
 

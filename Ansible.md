@@ -184,7 +184,7 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `when: file_exists is succeeded`  <br/>
 
 Важно отметить, что переменная `file_exists` принимает 2 значения  - `succeeded` и `failed`, вместо привычных нам `FULSE & TRUE`<br/>
-Полноcтью плейбук - [create_file.yml](https://github.com/pogosyan-it/itsm.github.io/blob/master/create_file.yml)<br/>
+Полноcтью плейбук - [file_create.yml](https://github.com/pogosyan-it/itsm.github.io/blob/master/file_create.yml)<br/>
  
 
 

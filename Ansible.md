@@ -171,10 +171,10 @@ d) После чего например команда ансибл пинг б�
 в строку используются операторы `in` и `not`.  <br/>
 Рассмотрим простую задачу - создадим файл в каталоге пользователя в случае если этого файла еще нет. Если он есть выведем сообщение о том что файл существует. Проверка существования файла осуществляется с помощью команды ls и записывается в переменную file_exists: <br/>
 `tasks:` <br/>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;   `- name: Check if file already exists`  <br/>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;     `command: ls /home/{{ user }}/myfile`   <br/>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;     `register: fucken_file`  <br/>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;     `ignore_errors: yes`  <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;   `- name: Check if file already exists`  <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;     `command: ls /home/{{ user }}/myfile`   <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;     `register: fucken_file`  <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;     `ignore_errors: yes`  <br/>
  
 
 

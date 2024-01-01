@@ -82,10 +82,12 @@ b) `ansible-vault create password.yml`  <br/>
    `password.yml`, в который мы пропишем значение переменной `ansible_ssh_pass`. Введенный пароль сохнаним в файл `vault_password.txt`<br/> 
    `echo 'your_vault_password' > vault_password.txt && chmod 400 vault_password.txt` <br/> 
 c) Содердимое password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел следующий вид: <br/> 
-`ansible_ssh_pass: !vault |
-  $ANSIBLE_VAULT;1.1;AES256
-  37363536356530643831636364326330633164363631613365303662613636636261366264363835
-  62383332313635386239653138633....` <br/>
+`ansible_connection: ssh`  <br/>
+`ansible_user: vagrant`  <br/>
+`ansible_ssh_pass: !vault |` <br/> 
+&nbsp;&nbsp;&nbsp;  `$ANSIBLE_VAULT;1.1;AES256`
+&nbsp;&nbsp;&nbsp;  `37363536356530643831636364326330633164363631613365303662613636636261366264363835`
+&nbsp;&nbsp;&nbsp;  `62383332313635386239653138633....` <br/>
 d) После чего например команда ансибл пинг будет иметь вид: <br/> 
    **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`** <br/>
 Сам инвентори файл можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/inventory_new)

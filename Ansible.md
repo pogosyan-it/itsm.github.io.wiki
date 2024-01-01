@@ -85,8 +85,8 @@ c) Содердимое password.yml скопируем в файл ./group_vars
 `ansible_connection: ssh`  <br/>
 `ansible_user: vagrant`  <br/>
 `ansible_ssh_pass: !vault |` <br/> 
-&nbsp;&nbsp;&nbsp;  `$ANSIBLE_VAULT;1.1;AES256`
-&nbsp;&nbsp;&nbsp;  `37363536356530643831636364326330633164363631613365303662613636636261366264363835`
+&nbsp;&nbsp;&nbsp;  `$ANSIBLE_VAULT;1.1;AES256` <br/> 
+&nbsp;&nbsp;&nbsp;  `37363536356530643831636364326330633164363631613365303662613636636261366264363835`<br/> 
 &nbsp;&nbsp;&nbsp;  `62383332313635386239653138633....` <br/>
 d) После чего например команда ансибл пинг будет иметь вид: <br/> 
    **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`** <br/>

@@ -5,7 +5,7 @@
 4. [Variables](#vars)
 5. [Arrays](#array)
 6. [Условия](#conditions)
-7. [Примеры плейбуков с условием](#examples)
+   1. [Примеры плейбуков с условием](#examples)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>

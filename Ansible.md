@@ -182,7 +182,7 @@ d) После чего например команда ансибл пинг б�
 
 &nbsp;&nbsp;&nbsp;  `- name: show message if file exists`  <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   `debug`   <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp      `msg: The user file already exists.`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `msg: The user file already exists.`  <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `when: file_exists is succeeded`  <br/>
 
 Важно отметить, что переменная `file_exists` принимает 2 значения  - `succeeded` и `failed`, вместо привычных нам `FULSE & TRUE`<br/>

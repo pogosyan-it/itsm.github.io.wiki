@@ -190,6 +190,8 @@ d) После чего например команда ансибл пинг б�
 Полноcтью плейбук - [file_create.yml](https://github.com/pogosyan-it/itsm.github.io/blob/master/file_create.yml)<br/>
 
 ### Примеры плейбуков с условиями <a name="examples"></a>
+&nbsp;&nbsp;&nbsp;&nbsp; Сперва рассмотрим задачу установки web сервера на хосты с ОС Ubuntu и Rhel. Как известно этот пакет в Ubuntu называется appache2, а в Rhel - httpd. Поэтому перед установкой пакета мы сперва должны определить версию ОС, после чего установить соответствуюший пакет. В Ansible уже существует куча втроенный переменных, например для определения семейства ОС есть переменная `ansible_os_family`. Чтобы вывести весь списко таких переменных для данного хоста, можно выполнить следующую команду `ansible -i inventory local -m ansible.builtin.setup` (а группе local всего 1 хост). <br/>
+&nbsp;&nbsp;&nbsp;&nbsp; Легко проверить, что для rhel значение переменной ansible_os_family будет RedHat, а для Ubuntu - Debian. Таким образом, получим следующий [install_httpd_apache.yml](https://github.com/pogosyan-it/itsm.github.io/blob/master/install_httpd_apache.yml)<br/>
  
 
 

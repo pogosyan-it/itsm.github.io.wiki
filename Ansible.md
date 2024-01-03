@@ -5,6 +5,7 @@
 4. [Variables](#vars)
 5. [Arrays](#array)
 6. [Условия](#conditions)
+7. [Примеры плейбуков с условием](#examples)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -187,6 +188,8 @@ d) После чего например команда ансибл пинг б�
 
 Важно отметить, что переменная `file_exists` принимает 2 значения  - `succeeded` и `failed`, вместо привычных нам `FULSE & TRUE`<br/>
 Полноcтью плейбук - [file_create.yml](https://github.com/pogosyan-it/itsm.github.io/blob/master/file_create.yml)<br/>
+
+### Примеры плейбуков с условиями <a name="examples"></a>
  
 
 

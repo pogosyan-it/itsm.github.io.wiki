@@ -231,14 +231,20 @@ d) После чего например команда ансибл пинг б�
 `- name: Loop DO Until Example` <br/>
 &nbsp;&nbsp;&nbsp;    `shell: echo -n A >> myfile.txt && cat myfile.txt` # Пишет в файл букву A, без перевода на новую строку <br/>
 &nbsp;&nbsp;&nbsp;    `register: output` #записывается результат <br/> 
-&nbsp;&nbsp;&nbsp;    `delay: 2` #Задержка 2с между итерациями <br/>  
-&nbsp;&nbsp;&nbsp;    `retries: 10 # Кол-во итераций `<br/> 
+&nbsp;&nbsp;&nbsp;    `delay: 2` #Задержка 2с между итерациями <br/>
+&nbsp;&nbsp;&nbsp;    `retries: 10 # Кол-во итераций `<br/>
 &nbsp;&nbsp;&nbsp;   `until: output.stdout.find("AAAA") == false` # Выполнять, до тех пор пока в выводе не будет 4-х букв A <br/>
-
   `- name: Print Final Output` <br/>
  &nbsp;&nbsp;&nbsp;   `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `var: output.stdout` <br/>
 
+Так же циклы нужны, для копирования содержимого директорий на удаленные сервера в плейбуке, для этого используется следующая функция `with_fileglob`. Пример таска с рекурсивным копированием файлов выгдядит следующим образом: <br/>
+
+`- name: Copy HomePage file to Web Server`
+&nbsp;&nbsp;&nbsp;    `copy: src={{ item }} dest={{ dest_folder }} mode=644`
+&nbsp;&nbsp;&nbsp;    `with_fileglob: "{{ source_folder  }}/*.*"`
+
+Рабочий плейбук с вышеприведенными примерами можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/loop.yml) <br/>
 
   
 

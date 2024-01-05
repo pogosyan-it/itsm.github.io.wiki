@@ -240,9 +240,9 @@ d) После чего например команда ансибл пинг б�
 
 Так же циклы нужны, для копирования содержимого директорий на удаленные сервера в плейбуке, для этого используется следующая функция `with_fileglob`. Пример таска с рекурсивным копированием файлов выгдядит следующим образом: <br/>
 
-`- name: Copy HomePage file to Web Server`
-&nbsp;&nbsp;&nbsp;    `copy: src={{ item }} dest={{ dest_folder }} mode=644`
-&nbsp;&nbsp;&nbsp;    `with_fileglob: "{{ source_folder  }}/*.*"`
+`- name: Copy HomePage file to Web Server` <br/>
+&nbsp;&nbsp;&nbsp;    `copy: src={{ item }} dest={{ dest_folder }} mode=644` <br/>
+&nbsp;&nbsp;&nbsp;    `with_fileglob: "{{ source_folder  }}/*.*"` <br/>
 
 Рабочий плейбук с вышеприведенными примерами можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/loop.yml) <br/>
 

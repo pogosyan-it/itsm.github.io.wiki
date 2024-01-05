@@ -6,6 +6,7 @@
 5. [Arrays](#array)
 6. [Условия](#conditions)
    1. [Примеры плейбуков с условием](#examples)
+7. [Циклы](#loops)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -213,7 +214,19 @@ d) После чего например команда ансибл пинг б�
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       `name: sshd` <br/>
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       `state: restarted` <br/>
 
-Целиком конфиг можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/ssh_param.yml)
+Целиком конфиг можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/ssh_param.yml) <br/>
+
+Циклы <a name="loop"></a>
+&nbsp;&nbsp;&nbsp;Существует специальная функция `loop` которая используется для перебора значений переменной в цикле Можно этот вид цикла в Ansible сравнить с циклом for в Python-e. В отличае от того же Python-а, в котором переменной цикла может быть любая латинская буква, тут имеется зарезервированное слово - `item`. Таск для простейшего цикла, в котором происходит перебор значений имеет вид: <br/>
+tasks:
+  - name: "Say Hello to ALL"
+    debug: msg="Hello {{ item }}"
+    loop:
+      - "Vasya"
+      - "Petya"
+      - "Masha"
+      - "Kolya"
+
   
 
 

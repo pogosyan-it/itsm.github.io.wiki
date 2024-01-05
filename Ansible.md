@@ -227,6 +227,19 @@ d) После чего например команда ансибл пинг б�
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     `- "Masha"` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `- "Kolya"` <br/>
 
+Так же можно использовать цикл `do ... while`. Для примера можно привести следующий пример таска:  <br/>
+`- name: Loop DO Until Example` <br/>
+&nbsp;&nbsp;&nbsp;    `shell: echo -n A >> myfile.txt && cat myfile.txt` # Пишет в файл букву A, без перевода на новую строку <br/>
+&nbsp;&nbsp;&nbsp;    `register: output` #записывается результат <br/> 
+&nbsp;&nbsp;&nbsp;    `delay: 2` #Задержка 2с между итерациями <br/>  
+&nbsp;&nbsp;&nbsp;    `retries: 10 # Кол-во итераций `<br/> 
+&nbsp;&nbsp;&nbsp;   `until: output.stdout.find("AAAA") == false` # Выполнять, до тех пор пока в выводе не будет 4-х букв A <br/>
+
+  `- name: Print Final Output` <br/>
+ &nbsp;&nbsp;&nbsp;   `debug:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `var: output.stdout` <br/>
+
+
   
 
 

@@ -216,16 +216,16 @@ d) После чего например команда ансибл пинг б�
 
 Целиком конфиг можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/ssh_param.yml) <br/>
 
-Циклы <a name="loop"></a>
+## Циклы <a name="loop"></a>
 &nbsp;&nbsp;&nbsp;Существует специальная функция `loop` которая используется для перебора значений переменной в цикле Можно этот вид цикла в Ansible сравнить с циклом for в Python-e. В отличае от того же Python-а, в котором переменной цикла может быть любая латинская буква, тут имеется зарезервированное слово - `item`. Таск для простейшего цикла, в котором происходит перебор значений имеет вид: <br/>
-tasks:
-  - name: "Say Hello to ALL"
-    debug: msg="Hello {{ item }}"
-    loop:
-      - "Vasya"
-      - "Petya"
-      - "Masha"
-      - "Kolya"
+`tasks:` <br/>
+&nbsp;&nbsp;&nbsp;   `- name: "Say Hello to ALL"` <br/> 
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;     `debug: msg="Hello {{ item }}"` <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;     `loop:` <br/>
+      `- "Vasya"` <br/>
+      `- "Petya"` <br/>
+      `- "Masha"` <br/>
+      `- "Kolya"` <br/>
 
   
 

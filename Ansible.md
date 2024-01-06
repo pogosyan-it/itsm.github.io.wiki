@@ -254,23 +254,23 @@ d) После чего например команда ансибл пинг б�
 После выполнения которой появится следующая структура папок:  <br/>
 
 .
-├── defaults
-│   └── main.yml
-├── files
+├── defaults <br/>
+│   └── main.yml <br/>
+├── files <br/>
 │   
-├── handlers
-│   └── main.yml
-├── meta
-│   └── main.yml
-├── README.md
-├── tasks
-│   └── main.yml
-├── templates
-├── tests
-│   ├── inventory
-│   └── test.yml
-└── vars
-    └── main.yml
+├── handlers <br/>
+│   └── main.yml <br/>
+├── meta <br/>
+│   └── main.yml <br/>
+├── README.md <br/>
+├── tasks <br/>
+│   └── main.yml <br/>
+├── templates <br/>
+├── tests <br/>
+│   ├── inventory <br/>
+│   └── test.yml <br/>
+└── vars <br/>
+    └── main.yml <br/>
 
   
 

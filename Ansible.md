@@ -279,6 +279,18 @@ d) После чего например команда ансибл пинг б�
 `tests` — скрипты для выполнения тестов — ansible покажет результаты выполнения команд, но не применит их. <br/>
 `vars` — файлы с переменными. Имеют высокий приоритет. <br/>
 
+По  [ссылке ](https://github.com/pogosyan-it/otus-linux/tree/master/Lesson_14_Ansible_1/roles/nginx_install) вылажена роль с помощью которой на хостах host1 и host2 устанавливается nginx. На хосте host1 nginx работает на порту 8080, а на хосте host2 - 443. <br/>
+Для установки nginx подключаются репозитории epel, устанавливается пакет, меняются конфиги и запускается сервис.  <br/> Роль запускается с помощью плейбука: <br/>
+--- <br/>
+- name: NGINX | Install and configure NGINX <br/>
+&nbsp;&nbsp;&nbsp;  hosts: all <br/>
+&nbsp;&nbsp;&nbsp;  become: true <br/>
+&nbsp;&nbsp;&nbsp;    roles:  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    - { role: nginx_install, nginx_listen_port: 8080, when: ansible_hostname == 'host1' } <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    - { role: nginx_install, nginx_listen_port: 443, when: ansible_hostname == 'host2' } <br/>
+
+
+
 
 
   

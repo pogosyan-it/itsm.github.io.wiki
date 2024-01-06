@@ -7,6 +7,7 @@
 6. [Условия](#conditions)
    1. [Примеры плейбуков с условием](#examples)
 7. [Циклы](#loops)
+8. [Роли](#loops)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -245,6 +246,31 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;    `with_fileglob: "{{ source_folder  }}/*.*"` <br/>
 
 Рабочий плейбук с вышеприведенными примерами можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/loop.yml) <br/>
+
+## Роли <a name="roles"></a>
+
+Роли облегчают написание плейбуков, так как автоматически создается структура файлов, в каждый из которых записывабтся свои директивы, что  же облегчают последующее редактирование плейбуков и нахождение в них ошибок. Для создания структуры директорий для роли необходимо создать катало `roles` в котором выполнить следующую команду: <br/>
+`ansible-galaxy init role_name` <br/>
+После выполнения которой появится следующая структура папок:  <br/>
+
+.
+├── defaults
+│   └── main.yml
+├── files
+│   
+├── handlers
+│   └── main.yml
+├── meta
+│   └── main.yml
+├── README.md
+├── tasks
+│   └── main.yml
+├── templates
+├── tests
+│   ├── inventory
+│   └── test.yml
+└── vars
+    └── main.yml
 
   
 

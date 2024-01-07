@@ -9,6 +9,7 @@
    1. [Примеры плейбуков с условием](#examples)
 7. [Циклы](#loops)
 8. [Роли](#loops)
+9. [Перенаправление заданий](#delegate)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -299,6 +300,10 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;    `roles:`  <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- { role: nginx_install, nginx_listen_port: 8080, when: ansible_hostname == 'host1' }` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- { role: nginx_install, nginx_listen_port: 443, when: ansible_hostname == 'host2' }` <br/>
+
+## Перенаправление Заданий <a name="delegate"></a>
+Очень удобно когда нужно чтобы конкретный таск отработал на определенном сервере, для этого используется директива  `delegate_to:`. Рассмотрим работу этого метода на примере [плейбука](https://github.com/pogosyan-it/itsm.github.io/blob/master/delegate.yml). 
+
 
 
 

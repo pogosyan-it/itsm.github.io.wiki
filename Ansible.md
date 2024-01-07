@@ -149,11 +149,12 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_name_1  }}` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
+
 ### Extra Variables <a name="extravars"></a>
 Бывают случае, что надо выполнить плейбук на одном каком -то сервере, ради этого переделывать весь файл инвентори  или выделять этот сервер в какую-то группу нецелесообразно, поэтому можно воспользоваться `extra-vars` следующим образом: <br/> 
 `---`<br/>
 `- name: Install Apache andd upload my Python scripts`<br/>
-&nbsp;&nbsp;&nbsp;  `hosts: "{{ MYHOST }}"<br/>
+&nbsp;&nbsp;&nbsp;  `hosts: "{{ MYHOST }}"`<br/>
 &nbsp;&nbsp;&nbsp;  `become: yes`<br/>
 И запускать плейбук нужно будет слежубщим образом: <br/>
 `ansible-playbook install_apache_role.yml --extra-vars "MYHOSTS=group1"`  <br/>

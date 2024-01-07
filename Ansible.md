@@ -3,6 +3,7 @@
 2. [Ad-hoc commands](#adhoc)
 3. [Ansible-vault](#vault)
 4. [Variables](#vars)
+   1. [Extra Variables ](#extravars)
 5. [Arrays](#array)
 6. [Условия](#conditions)
    1. [Примеры плейбуков с условием](#examples)
@@ -148,6 +149,15 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    `- name: Debug {{ user_name_1  }}` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `msg: "My variable value is {{ user_name_1 }}"` <br/>
+### Extra Variables <a name="extravars"></a>
+Бывают случае, что надо выполнить плейбук на одном каком -то сервере, ради этого переделывать весь файл инвентори  или выделять этот сервер в какую-то группу нецелесообразно, поэтому можно воспользоваться `extra-vars` следующим образом: <br/> 
+`---`<br/>
+`- name: Install Apache andd upload my Python scripts`<br/>
+&nbsp;&nbsp;&nbsp;  `hosts: "{{ MYHOST }}"<br/>
+&nbsp;&nbsp;&nbsp;  `become: yes`<br/>
+И запускать плейбук нужно будет слежубщим образом: <br/>
+`ansible-playbook install_apache_role.yml --extra-vars "MYHOSTS=group1"`  <br/>
+где `group1`  - это группа серверов из файла инвертори.
 
 ## Arrays <a name="array"></a>
 &nbsp;&nbsp;&nbsp; Массив в Ansible должен иметь структуру yml файла. Например рассмотрим файл в котором указаны пользователи user1, user2, user3 у которых домашняя директория находится в /home/user1, /home/user2 и /home/user3 соответственно и у всех задан shell = /bin/bash. Тогда файл с массивом должен выглядеть следующим образом: <br/>

@@ -193,25 +193,21 @@ d) После чего например команда ансибл пинг б�
 ### Bash Variables <a name="bashvars"></a>
 Рассмотрим пример, например необходимо проверить есть ли на ФС пустое место и если есть место выполнить какое-то действие.   
 Например нас интересует директория /var. Для того чтобы использовать переменную bash в плейбуке напишем следующий таск:  
-- name: Var FS usage
-      shell: |
-        f_space=$(df -h /var/ | grep VGNAME | awk '{print $5}' | rev | cut -c 2- | rev)
-        echo $f_space
-      register: f_space
+`- name: Var FS usage`
+&nbsp;&nbsp;&nbsp;      `shell: |`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `f_space=$(df -h /var/ | grep VGNAME | awk '{print $5}' | rev | cut -c 2- | rev)`
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;       `echo $f_space`
+&nbsp;&nbsp;&nbsp;      `register: f_space`
 
-    - debug:
-        var: f_space.stdout_lines
-Вывод на экран значение переменной можно следующим образом:
-- name: Check the free space on var FS
-         debug:
-           msg: "{{ f_space.stdout }}"
+&nbsp;&nbsp;&nbsp;    `- debug:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;        `var: f_space.stdout_lines <br/>
+Вывод на экран значение переменной можно следующим образом: <br/>
+- name: Check the free space on var FS <br/>
+&nbsp;&nbsp;&nbsp;          debug: <br/>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;           msg: "{{ f_space.stdout }}" <br/>
 Таким образом переменная bash в  ansible записывается в 2-х фигурных скобках, как указано выше.  
-Таким образом мы получаем переменную имеющую тип string, а наша переменная должна быть числом и именно это число мы сравниваем со 100%, так как именно для полностью занятой ФС мы не проводим никаких действие. Чтобы указать интерпретатору ansible, что переменная является числом, надо записать условие в следующем виде:  
-when: f_space.stdout_lines[0] | int < 100  
-
-
-
-
+Мы получаем массив, состоящий из одной строки, а наша переменная должна быть числом и именно это число мы сравниваем со 100%. Чтобы указать интерпретатору ansible, что переменная является числом, надо записать это условие в следующем виде:   <br/>
+`when: f_space.stdout_lines[0] | int < 100 ` <br/>
 
 
 ## Условия <a name="conditions"></a>

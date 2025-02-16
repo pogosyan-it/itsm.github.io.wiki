@@ -194,15 +194,14 @@ d) После чего например команда ансибл пинг б�
 Рассмотрим пример, например необходимо проверить есть ли на ФС пустое место и если есть место выполнить какое-то действие.   
 Например нас интересует директория /var. Для того чтобы использовать переменную bash в плейбуке напишем следующий таск:  
 `- name: Var FS usage`
-&nbsp;&nbsp;&nbsp; `shell: |`
+&nbsp;&nbsp;&nbsp;`shell: |`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `f_space=$(df -h /var/ | grep VGNAME | awk '{print $5}' | rev | cut -c 2- | rev)`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `echo $f_space`
 &nbsp;&nbsp;&nbsp; `register: f_space`
-
 &nbsp;&nbsp;&nbsp;    `- debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `var: f_space.stdout_lines` <br/>
 Вывод на экран значение переменной можно следующим образом: <br/>
-- name: Check the free space on var FS <br/>
+`- name: Check the free space on var FS` <br/>
 &nbsp;&nbsp;&nbsp; `debug:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `msg: "{{ f_space.stdout }}"` <br/>
 Таким образом переменная bash в  ansible записывается в 2-х фигурных скобках, как указано выше.  

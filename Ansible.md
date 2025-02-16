@@ -74,7 +74,7 @@ user должен принадлежать группе sudoers.
 
 4. Дале запускаем плейбук: <br/>
   **`ansible-playbook playbook.yml --ask-vault-pass`** <br/>
-При запуске попросит ввести пароль, колторый был введен при создании файла `cred` (см. пункт 1). <br/>
+При запуске попросит ввести пароль, который был введен при создании файла `cred` (см. пункт 1). <br/>
 5. Можно сделать так, чтобы не приходилось вводить пароль от vault-файла. Для этого сперва нужно создать зашифрованный плейбук: <br/>
 `ansible-vault create playbook.yml`  <br/>
 затем, пароль от vault файла поместить в текстовый файл vault_pass.txt и дать права ему `root:root 600`. После чего запустить командой: <br/>
@@ -84,9 +84,9 @@ user должен принадлежать группе sudoers.
 a)  В проекте ansible создать папку `group_vars` в папке создать файл `all.yaml` <br/>
 b) `ansible-vault create password.yml`  <br/> 
    Команда попросит ввести пароль, который нам понадобится для дешифрации содержимого файла `password.yml`. После ввода пароля, откроется файл  <br/>
-   `password.yml`, в который мы пропишем значение переменной `ansible_ssh_pass`. Введенный пароль сохнаним в файл `vault_password.txt`<br/> 
+   `password.yml`, в который мы пропишем значение переменной `ansible_ssh_pass`. Введенный пароль сохраним в файл `vault_password.txt`<br/> 
    `echo 'your_vault_password' > vault_password.txt && chmod 400 vault_password.txt` <br/> 
-c) Содердимое password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел следующий вид: <br/> 
+c) Содержимое password.yml скопируем в файл ./group_vars/all.yaml, так чтобы он имел следующий вид: <br/> 
 `ansible_connection: ssh`  <br/>
 `ansible_user: vagrant`  <br/>
 `ansible_ssh_pass: !vault |` <br/> 
@@ -95,8 +95,16 @@ c) Содердимое password.yml скопируем в файл ./group_vars
 &nbsp;&nbsp;&nbsp;  `62383332313635386239653138633....` <br/>
 d) После чего например команда ансибл пинг будет иметь вид: <br/> 
    **`ansible -i inventory -m ping all --vault-password-file 'vault_password.txt'`** <br/>
-Сам инвентори файл можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/inventory_new)
-    
+Сам инвентори файл можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/inventory_new) <br/>
+Тут важно ответить, что если учёток несколько, и на часть серверов необходимо заходить под одной уз а на часть под другой, то в директории  ./group_vars необходимо создать файлы имена которых соответствуют группам упомянутых выше группам серверов. Таким образом если у нас 2 уз user1 и user2 и соответствующие им группы серверов group1 и group2. То в директории group_vars должны быть 2 файлы:  group1.yaml и group2.yaml, полученные описанным выше способом. Файл интвентори в таком случае будет иметь следующий вид:  
+`[group1]` <br/>
+`IP1`      <br/>
+`IP2`      <br/>
+`.....`     <br/>
+`[group2]` <br/>
+`IP3` <br/>
+`IP4` <br/>
+
 
 ## Variables <a name="vars"></a>
 Переменные можно создавать:

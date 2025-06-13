@@ -2,7 +2,7 @@
 1. [Установка](#install)
 2. [Ad-hoc commands](#adhoc)
 3. [Ansible-vault](#vault)
-   1.[Создание пользователя](#useradd)
+   1. [Создание пользователя](#useradd)
 4. [Variables](#vars)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)

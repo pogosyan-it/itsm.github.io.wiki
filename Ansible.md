@@ -316,7 +316,7 @@ d) После чего например команда ансибл пинг б�
 
 `handlers:` <br/>
 &nbsp;&nbsp;&nbsp; `- name: set db password` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `mysql_user:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `mysql_user:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: root` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `password: passw0rd` <br/>
 

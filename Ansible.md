@@ -220,7 +220,7 @@ d) После чего например команда ансибл пинг б�
 `ansible -i inventory -m setup all` <br/> 
 Например, хотим получить название ОС и версию - в выводе предыдущей команды легко найти что название ОС содержит переменная `ansible_distribution`, а версия  - в переменной `ansible_distribution_major_version`. <br/>
 `- name: Define OS version` <br/>
-&nbsp;&nbsp;&nbsp`debug:  msg={{ ansible_distribution }}_{{ ansible_distribution_major_version }}` <br/>
+&nbsp;&nbsp;&nbsp; `debug:  msg={{ ansible_distribution }}_{{ ansible_distribution_major_version }}` <br/>
 А в операторе условия when их можно использовать следующим образом: <br/> 
 `when:` <br/>
 &nbsp;&nbsp;&nbsp; `- ansible_distribution == "CentOS"` <br/>

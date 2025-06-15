@@ -307,12 +307,12 @@ d) После чего например команда ансибл пинг б�
 ## Handlers <a name="hand"></a>
 Обработчики необходимы нам в случае если например, необходимо перезапустить сервис только в том случае, если был изменен его конфиг. Или например нужно совершить какое-то действие при условии что успешно выполнен предыдущий таск. Рассмотрим пример - допустим нам нужно создать пользователя root БД mariadb при условии что сервис mariadb запущен. Соответствуюший таски будут иметь следующий вид:  
 &nbsp;&nbsp;&nbsp;&nbsp; `- name: start database` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `service:` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: mariadb` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `state: started`  <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `enable: true` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `notify:` <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `- set db password` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `service:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: mariadb` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `state: started`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `enable: true` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `notify:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `- set db password` <br/>
 
 `handlers:` <br/>
 &nbsp;&nbsp;&nbsp; `- name: set db password` <br/>

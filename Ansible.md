@@ -223,8 +223,8 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp`debug:  msg={{ ansible_distribution }}_{{ ansible_distribution_major_version }}` <br/>
 А в операторе условия when их можно использовать следующим образом: <br/> 
 `when:` <br/>
-&nbsp;&nbsp;&nbsp;`- ansible_distribution == "CentOS"` <br/>
-&nbsp;&nbsp;&nbsp;`- ansible_distribution_major_version == "7"` <br/>
+&nbsp;&nbsp;&nbsp; `- ansible_distribution == "CentOS"` <br/>
+&nbsp;&nbsp;&nbsp; `- ansible_distribution_major_version == "7"` <br/>
 
 ## Условия <a name="conditions"></a>
 В Ansible можно определять условия, которые будут оцениваться перед выполнением задачи: если условие не выполнено, задача пропускается. Условия  определяются с помощью ключевого слова when. Оно принимает выражения, которые, как правило, основаны на переменной или факте.  

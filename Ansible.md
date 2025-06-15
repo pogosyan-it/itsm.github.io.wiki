@@ -218,13 +218,13 @@ d) После чего например команда ансибл пинг б�
 ### Использование встроенных переменных <a name="facts"></a>
 Все необходимые переменные можно получить из вывода команды: 
 `ansible -i inventory -m setup all` <br/> 
-Например, хотим получить название ОС и версию - в выводе предыдущей команды легко найти что название ОС содержит переменная `ansible_distribution`, а версия  - в переменной `ansible_distribution_major_version`. 
-`- name: Define OS version` </a>
-`debug:  msg={{ ansible_distribution }}_{{ ansible_distribution_major_version }}` </a>
+Например, хотим получить название ОС и версию - в выводе предыдущей команды легко найти что название ОС содержит переменная `ansible_distribution`, а версия  - в переменной `ansible_distribution_major_version`. <br/>
+`- name: Define OS version` <br/>
+`debug:  msg={{ ansible_distribution }}_{{ ansible_distribution_major_version }}` <br/>
 А в операторе условия when их можно использовать следующим образом:
-`when:` </a>
-&nbsp;&nbsp;&nbsp;`- ansible_distribution == "CentOS"` </a>
-&nbsp;&nbsp;&nbsp;`- ansible_distribution_major_version == "7"` </a>
+`when:` <br/>
+&nbsp;&nbsp;&nbsp;`- ansible_distribution == "CentOS"` <br/>
+&nbsp;&nbsp;&nbsp;`- ansible_distribution_major_version == "7"` <br/>
 
 ## Условия <a name="conditions"></a>
 В Ansible можно определять условия, которые будут оцениваться перед выполнением задачи: если условие не выполнено, задача пропускается. Условия  определяются с помощью ключевого слова when. Оно принимает выражения, которые, как правило, основаны на переменной или факте.  

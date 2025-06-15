@@ -306,7 +306,7 @@ d) После чего например команда ансибл пинг б�
 Рабочий плейбук с вышеприведенными примерами можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/loop.yml) <br/>
 ## Handlers <a name="hand"></a>
 Обработчики необходимы нам в случае если например, необходимо перезапустить сервис только в том случае, если был изменен его конфиг. Или например нужно совершить какое-то действие при условии что успешно выполнен предыдущий таск. Рассмотрим пример - допустим нам нужно создать пользователя root БД mariadb при условии что сервис mariadb запущен. Соответствуюший таски будут иметь следующий вид:  
-`- name: start database` <br/>
+&nbsp;&nbsp;`- name: start database` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `service:` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: mariadb` <br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `state: started`  <br/>

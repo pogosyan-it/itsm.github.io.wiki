@@ -6,13 +6,14 @@
 4. [Variables](#vars)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)
-   3. [Использование встроенных переменных](#facts)
+   3. [Saving Facts into variables](#facts)
 5. [Arrays](#array)
 6. [Условия](#conditions)
    1. [Примеры плейбуков с условием](#examples)
 7. [Циклы](#loops)
-8. [Роли](#loops)
-9. [Перенаправление заданий](#delegate)
+8. [Handlers](#hand)
+9. [Роли](#loops)
+10. [Перенаправление заданий](#delegate)
 ## Установка <a name="install"></a>
 Установку на ОС oel7/8 лучше производить с помощью pip3. Ниже приведен список команд: <br/>
 1. `useradd ansible && echo PASSWORD | passwd --stdin ansible` <br/>
@@ -215,7 +216,7 @@ d) После чего например команда ансибл пинг б�
 Мы получаем массив, состоящий из одной строки, а наша переменная должна быть числом и именно это число мы сравниваем со 100%. Чтобы указать интерпретатору ansible, что переменная является числом, надо записать это условие в следующем виде:   <br/>
 `when: f_space.stdout_lines[0] | int < 100` <br/>
 
-### Использование встроенных переменных <a name="facts"></a>
+### Saving Facts into variables <a name="facts"></a>
 Все необходимые переменные можно получить из вывода команды: <br/> 
 `ansible -i inventory -m setup all` <br/> 
 Например, хотим получить название ОС и версию - в выводе предыдущей команды легко найти что название ОС содержит переменная `ansible_distribution`, а версия  - в переменной `ansible_distribution_major_version`. <br/>
@@ -303,6 +304,21 @@ d) После чего например команда ансибл пинг б�
 &nbsp;&nbsp;&nbsp;    `with_fileglob: "{{ source_folder  }}/*.*"` <br/>
 
 Рабочий плейбук с вышеприведенными примерами можно посмотреть [тут](https://github.com/pogosyan-it/itsm.github.io/blob/master/loop.yml) <br/>
+## Handlers <a name="hand"></a>
+Обработчики необходимы нам в случае если например, необходимо перезапустить сервис только в том случае, если был изменен его конфиг. Или например нужно совершить какое-то действие при условии что успешно выполнен предыдущий таск. Рассмотрим пример - допустим нам нужно создать пользователя root БД mariadb при условии что сервис mariadb запущен. Соответствуюший таски будут иметь следующий вид:  
+`- name: start database` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `service:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: mariadb` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `state: started`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `enable: true` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `notify:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `- set db password` <br/>
+
+`handlers:` <br/>
+&nbsp;&nbsp;&nbsp; `- name: set db password` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `mysql_user:` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `name: root` <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `password: passw0rd` <br/>
 
 ## Роли <a name="roles"></a>
 

@@ -1,1 +1,16 @@
-TITLE
+# Ansible
+1. [Введение](#install)
+2. [Кофиг Nginx](#config)
+3. [Virtual hosts](#vhosts)
+   1. [Создание пользователя](#useradd)
+4. [Variables](#vars)
+   1. [Extra Variables ](#extravars)
+   2. [Bash Variable](#bashvars)
+   3. [Saving Facts into variables](#facts)
+5. [Arrays](#array)
+6. [Условия](#conditions)
+   1. [Примеры плейбуков с условием](#examples)
+7. [Циклы](#loops)
+8. [Handlers](#hand)
+9. [Роли](#loops)
+10. [Перенаправление заданий](#delegate)

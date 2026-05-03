@@ -28,5 +28,21 @@ X-Api-Key: 123
 HTTP/1.1 301 Moved permanently  
 NEL: {"report_to": "network-errors", "max_age": 100, "success_fraction": 0.001, "failure_fraction": 0.1}  
 Date: Sun, 03 May 2026 16:54:50 GMT  
-Report-To: { "group": "network-errors", "max_age": 100, "endpoints": [{"url": "https://dr.yandex.net/nel", "priority": 1}, {"url": "https://dr2.yandex.net/nel", "priority": 2}]}
+Report-To: { "group": "network-errors", "max_age": 100, "endpoints": [{"url": "https://dr.yandex.net/nel", "priority": 1}, {"url": "https://dr2.yandex.net/nel", "priority": 2}]}  
+
+Помимо возможности обработки HTTP запросов, nginx позволяет проксировать такие протоколы, как **SMTP, IMAP, POP3**, а также TCP и UDP. Так что, если вы вдруг располагаете фермой smtp серверов, то nginx позволит вам забалансировать на них нагрузку.
+
+## Кофиг Nginx <a name="config"></a>
+В разных дистрибутивах используются разные пути для конфигурации nginx. К примеру, в ubuntu создатели пакета разделили конфигурацию, добавив папки **/etc/nginx/sites-available и /etc/nginx/sites-enabled**, а при установке из официальных репозиториев nginx будет доступна только папка **/etc/nginx/conf.d**  
+В 1-м варианте конфигурационный файл хранится в каталоге sites-available, а в каталоге sites-enabled создается симлинк на него, что позволяет при необходимости подключать/отключать часть конфигурации без удаления самого файла. Файлы конфигурации желательно называть в соответствии с DNS именами
+(your.domain.com.conf)
+Во 2-м случае файлы кофигурации  кладут в /etc/nginx/conf.d с расширением conf. Эти конфиги инклюдятся в главном файле nginx.conf, который разбит на следущие секции:  
+**main** -  базовые директивы конфигурации (имя пользователя, под которым работает сервер, путь до pid файла и т.д.)  
+**events** - Параметры обработкаи подключения.   
+**http** -  Основная секция, задаются основные параметры. В нее обычно добавляют **include /etc/nginx/conf.d/*.conf; ** 
+**servers** подсекция http в ней описываются виртуальные хосты, обрабатываемые nginx.
+
+
+
+
 

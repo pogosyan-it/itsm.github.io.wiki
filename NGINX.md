@@ -42,7 +42,7 @@ Report-To: { "group": "network-errors", "max_age": 100, "endpoints": [{"url": "h
 **http** -  Основная секция, задаются основные параметры. В нее обычно добавляют **include /etc/nginx/conf.d/*.conf; ** 
 **servers** подсекция http в ней описываются виртуальные хосты, обрабатываемые nginx.  
 В загруженных файлах пример конфигурации сервера с 3-мя виртуальными хостами. В общем виде такую конфигурацию можно представить в виде:  
-`**cat your.site.com.conf**`  
+**cat your.site.com.conf**  
 `server {`   
          `listen 80` 
          `server_name  first.your.site.com;` 
@@ -60,7 +60,7 @@ Report-To: { "group": "network-errors", "max_age": 100, "endpoints": [{"url": "h
            `}`  
 `}`
 
-Проверка: `**curl -i -H "Host: first.your.site.com" http://127.0.0.1**`  
+Проверка: **curl -i -H "Host: first.your.site.com" http://127.0.0.1**  
 `HTTP/1.1 201 Created`
 `Server: nginx/1.29.8`    
 `Date: Sat, 25 Apr 2026 20:32:08 GMT`     

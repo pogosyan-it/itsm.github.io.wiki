@@ -16,14 +16,14 @@
 10. [Перенаправление заданий](#delegate)
 
 ## Введение <a name="intro"></a>
-С помощью telnet можно получить страничку с web сервера:
-master@DESKTOP-EQ3BMHT:~$ telnet yandex.ru 80
-Trying 77.88.55.88...
-Connected to yandex.ru.
-Escape character is '^]'.
-GET /index.html HTTP/1.1
-Host: yandex.ru
-X-Api-Key: 123
+С помощью telnet можно получить страничку с web сервера:  
+master@DESKTOP-EQ3BMHT:~$ telnet yandex.ru 80  
+Trying 77.88.55.88...  
+Connected to yandex.ru.  
+Escape character is '^]'.  
+GET /index.html HTTP/1.1  
+Host: yandex.ru  
+X-Api-Key: 123  
 
 HTTP/1.1 301 Moved permanently  
 NEL: {"report_to": "network-errors", "max_age": 100, "success_fraction": 0.001, "failure_fraction": 0.1}  

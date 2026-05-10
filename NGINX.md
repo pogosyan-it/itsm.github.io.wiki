@@ -108,5 +108,5 @@ Nginx определяет с помощью раздела в конфиоге 
     
     `location ~ \.Html$ {`  
         `return 200;`  
-На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Location.
+На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).
 

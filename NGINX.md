@@ -108,5 +108,15 @@ Nginx определяет с помощью раздела в конфиоге 
     `location ~ \.Html$ {`  
         `return 200;`  
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
-##Обработка статических файлов <a name="stat"></a>
+##Обработка статических файлов <a name="stat"></a>  
+
+Рассмотрим пример:  
+`server {`  
+      `listen 80;`
+    
+      `root /var/www/html;`
+      `location /new {`    
+       ` root /tmp;`    
+    `}`
+`}`
 

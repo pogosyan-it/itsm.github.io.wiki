@@ -100,8 +100,7 @@ Nginx определяет с помощью раздела в конфиоге 
 ```  
 На запрос http://example.com/admin/test.Html будет получен ответ - 200
 Модификатор `^~` - повышает приоритет:  
-
- ```location ^~ /admin/ {  
+```location ^~ /admin/ {  
         return 202;  
     }  
     

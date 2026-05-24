@@ -111,11 +111,13 @@ Nginx определяет с помощью раздела в конфиоге 
 ##Обработка статических файлов <a name="stat"></a>  
 
 Рассмотрим пример:  
-`server {`  
-      `listen 80;`  
-      `root /var/www/html;`  
-      `location /new {`      
-       ` root /tmp;`      
-    `}`  
-`}`  
+`server {
+    listen 80;
+    
+    root /var/www/html;
+    
+    location /new {
+        root /tmp;
+    }
+}`  
 

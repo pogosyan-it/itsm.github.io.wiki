@@ -44,7 +44,7 @@ Report-To: { "group": "network-errors", "max_age": 100, "endpoints": [{"url": "h
 В загруженных файлах пример конфигурации сервера с 3-мя виртуальными хостами. В общем виде такую конфигурацию можно представить в виде:  
 **cat your.site.com.conf**  
 `server {`   
-         `listen 80` 
+         `listen 80`  
          `server_name  first.your.site.com;` 
          `location / {`  
              `default_type text/plain;`  

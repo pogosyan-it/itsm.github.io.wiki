@@ -113,7 +113,6 @@ Nginx определяет с помощью раздела в конфиоге 
 Рассмотрим пример:  
 `server {`  
       `listen 80;`
-    
       `root /var/www/html;`
       `location /new {`    
        ` root /tmp;`    

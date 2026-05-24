@@ -178,15 +178,17 @@ server {
 
 Если пользователь будет запрашивать страницы без указания файла (например, http://example.org/ или http://example.org/path/to/directory/), то nginx добавит в конце файл hello_world.txt и будет его искать. Указать можно несколько файлов, например, index index.html index.php, тогда nginx будет пытаться обработать сначала index.html, а если не найдет его, то будет пытаться обработать index.php.  
 Директива **try_files** - наиболее часто используемая директива, позволяет проверить несколько файлов, может изменять их пути, а также перекидывать запросы на именованные location:  
-```nginx
-server {
+```nginxserver {
     listen 80;
-    root /var/www/site;
+    server_name example.com;
+    root /var/www/html;
 
     location / {
-        try_files $uri $uri/ =404;
+        # 1. Проверяет $uri (то, что запросил пользователь).
+        # 2. Проверяет $uri/ (существует ли такая папка).
+        # 3. Если ничего нет, отдает /index.html.
+        try_files $uri $uri/ /index.html;
     }
-}\
+}
 ```
-При запросе http://example.com:$uri — Nginx ищет файл /var/www/site/images/logo.png. Если он есть, отдаёт его. Если файла нет ищеи в директории  $uri/ — если его и там нет возвращает стандартную ошибку 404 Not Found. 
 

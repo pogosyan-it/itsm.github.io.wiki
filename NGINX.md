@@ -2,7 +2,7 @@
 1. [Введение](#intro)
 2. [Кофиг Nginx](#config)
 3. [Locations](#loc)
-   1. [ Именовынные locations ] (#named_loc)
+   1. [Именовынные locations](#named_loc)
 4. [Обработка статических файлов](#stat)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)

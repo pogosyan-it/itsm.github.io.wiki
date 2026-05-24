@@ -101,12 +101,13 @@ Nginx определяет с помощью раздела в конфиоге 
 На запрос http://example.com/admin/test.Html будет получен ответ - 200
 Модификатор `^~` - повышает приоритет:  
 
- `location ^~ /admin/ {`  
-        `return 202;`  
-    `}`  
+ ```location ^~ /admin/ {  
+        return 202;  
+    }  
     
-    ```location ~ \.Html$ {`  
-        `return 200;```  
+    location ~ \.Html$ {`  
+        return 200;
+```  
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
 ##Обработка статических файлов <a name="stat"></a>  
 

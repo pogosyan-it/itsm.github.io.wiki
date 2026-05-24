@@ -105,12 +105,13 @@ Nginx определяет с помощью раздела в конфиоге 
         `return 202;`  
     `}`  
     
-    `location ~ \.Html$ {`  
-        `return 200;`  
+    ```location ~ \.Html$ {`  
+        `return 200;```  
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
 ##Обработка статических файлов <a name="stat"></a>  
 
 Рассмотрим пример:  
+```nginx
 server {
     listen 80;
     
@@ -120,4 +121,4 @@ server {
         root /tmp;
     }
 }
-
+```

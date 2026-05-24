@@ -2,6 +2,7 @@
 1. [Введение](#intro)
 2. [Кофиг Nginx](#config)
 3. [Locations](#loc)
+   1. Именовынные locations (#named_loc)
 4. [Обработка статических файлов](#stat)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)
@@ -112,15 +113,6 @@ location ^~ /admin/ {
         return 200;
      }
 ```  
-```nginx
-location ^~ /admin/ {  
-    return 202;  
-}  
-
-location ~ \.Html\$ { 
-    return 200;
-}
-```
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
 ##Обработка статических файлов <a name="stat"></a>  
 
@@ -136,3 +128,21 @@ server {
     }
 }
 ```
+Важно понимать что весь запрос пользователя добавляется в root, в нашем случае это /var/www/html. Создадим 2-у директории:
+mkdir -p /var/www/html/TST/path1 && echo "TEST" > /var/www/html/test/path/hello.txt. Допустим запрашиваем страницу http://example.org/test/path/hi.txt -    
+nginx будет использовать директорию /var/www/html/test/path/ и в ней искать файл hello.  
+Создадим в /tmp/hello2.txt в /new/, тогда запрос страницы http://example.org/new/hello.txt отдаст нам код 404, так как такой страницы найти не удалось. 
+Так произашло потому что nginx взял из location /new пучь /tmp и соединил его с путем указанным в запросе: /new/hello.txt в итоге получилось: /tmp/new/hello.txt. А так как такой директории нет, то мы получили ошибку 404.   Чтобы ихбещать таких замег и повторений, нужно использовать директиву alias$  
+```nginx
+server {
+    listen 80;
+    
+    root /var/www/html;
+    
+    location /new {
+        alias /tmp;
+    }
+}
+```
+Тогда при запросе страницы http://example.org/new/hello2.txt префикс location-a будет отброшен, и будет осуществлятся поиск в директории /tmp/.  
+### Named Locations <a name="named_loc"></a>

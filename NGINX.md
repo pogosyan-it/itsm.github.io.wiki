@@ -77,9 +77,9 @@ Nginx определяет с помощью раздела в конфиоге 
     `listen 80;`  
    ` server_name example.com;`  
    
-   ` location / {`  
-        `return 200;`  
-   ` }`  
+   ` location / {`    
+        `return 200;`    
+   ` }`    
    
     `location /admin {`  
        ` return 201;`  
@@ -112,10 +112,10 @@ Nginx определяет с помощью раздела в конфиоге 
 
 Рассмотрим пример:  
 `server {`  
-      `listen 80;`
-      `root /var/www/html;`
-      `location /new {`    
-       ` root /tmp;`    
-    `}`
-`}`
+      `listen 80;`  
+      `root /var/www/html;`  
+      `location /new {`      
+       ` root /tmp;`      
+    `}`  
+`}`  
 

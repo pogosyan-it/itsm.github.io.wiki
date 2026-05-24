@@ -3,6 +3,7 @@
 2. [Кофиг Nginx](#config)
 3. [Locations](#loc)
    1. [Именовынные locations](#named_loc)
+   1. [Директивы Index and Try Files](#Try)
 4. [Обработка статических файлов](#stat)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)
@@ -146,3 +147,46 @@ server {
 ```
 Тогда при запросе страницы http://example.org/new/hello2.txt префикс location-a будет отброшен, и будет осуществлятся поиск в директории /tmp/.  
 ### Named Locations <a name="named_loc"></a>
+```nginx
+server {
+    listen 80;
+    
+    root /var/www/html;
+    
+    error_page 404 = @not_found;
+    
+    location @not_found {
+        rewrite ^(.*)$ /hello.txt break;
+        root /tmp;
+    }
+}
+```
+В местоположение @notfound будут отправлены все запросы к ненайденным страницам, в котором происходим изменение запроса, а поиск будет происхдить в директории /tmp/. Такие конструкции недоступны извне и используются только для отладки с самого сервера или из локальной сети. 
+### Директивы Index and Try Files <a name="try"></a>
+
+Директива index задает файлы, которые nginx будет искать, если пользователь не указал их в своем запросе. Пример:
+
+```nginx
+server {
+    listen 443;
+    
+    root /test;
+    
+    index hello_world.txt;
+}
+```
+
+Если пользователь будет запрашивать страницы без указания файла (например, http://example.org/ или http://example.org/path/to/directory/), то nginx добавит в конце файл hello_world.txt и будет его искать. Указать можно несколько файлов, например, index index.html index.php, тогда nginx будет пытаться обработать сначала index.html, а если не найдет его, то будет пытаться обработать index.php.  
+Директива **try_files** - наиболее часто используемая директива, позволяет проверить несколько файлов, может изменять их пути, а также перекидывать запросы на именованные location:  
+```nginx
+server {
+    listen 80;
+    root /var/www/site;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}\
+```
+При запросе http://example.com:$uri — Nginx ищет файл /var/www/site/images/logo.png. Если он есть, отдаёт его. Если файла нет ищеи в директории  $uri/ — если его и там нет возвращает стандартную ошибку 404 Not Found. 
+

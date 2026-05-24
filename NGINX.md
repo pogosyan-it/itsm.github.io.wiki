@@ -2,8 +2,7 @@
 1. [Введение](#intro)
 2. [Кофиг Nginx](#config)
 3. [Locations](#loc)
-   1. [Создание пользователя](#useradd)
-4. [Variables](#vars)
+4. [Обработка статических файлов](#stat)
    1. [Extra Variables ](#extravars)
    2. [Bash Variable](#bashvars)
    3. [Saving Facts into variables](#facts)
@@ -108,5 +107,6 @@ Nginx определяет с помощью раздела в конфиоге 
     
     `location ~ \.Html$ {`  
         `return 200;`  
-На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).
+На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
+##Обработка статических файлов <a name="stat"></a>
 

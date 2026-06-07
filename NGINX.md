@@ -5,9 +5,7 @@
    1. [Именовынные locations](#named_loc)
    1. [Директивы Index and Try Files](#Try)
 4. [Обработка статических файлов](#stat)
-   1. [Extra Variables ](#extravars)
-   2. [Bash Variable](#bashvars)
-   3. [Saving Facts into variables](#facts)
+
 5. [Arrays](#array)
 6. [Условия](#conditions)
    1. [Примеры плейбуков с условием](#examples)
@@ -116,37 +114,7 @@ location ^~ /admin/ {
 ```  
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
 
-## Обработка статических файлов <a name="stat"></a>  
 
-Рассмотрим пример:  
-```nginx
-server {
-    listen 80;
-    
-    root /var/www/html;
-    
-    location /new {
-        root /tmp;
-    }
-}
-```
-Важно понимать что весь запрос пользователя добавляется в root, в нашем случае это /var/www/html. Создадим 2-у директории:
-mkdir -p /var/www/html/TST/path1 && echo "TEST" > /var/www/html/test/path/hello.txt. Допустим запрашиваем страницу http://example.org/test/path/hi.txt -    
-nginx будет использовать директорию /var/www/html/test/path/ и в ней искать файл hello.  
-Создадим в /tmp/hello2.txt в /new/, тогда запрос страницы http://example.org/new/hello.txt отдаст нам код 404, так как такой страницы найти не удалось. 
-Так произашло потому что nginx взял из location /new пучь /tmp и соединил его с путем указанным в запросе: /new/hello.txt в итоге получилось: /tmp/new/hello.txt. А так как такой директории нет, то мы получили ошибку 404.   Чтобы ихбещать таких замег и повторений, нужно использовать директиву alias$  
-```nginx
-server {
-    listen 80;
-    
-    root /var/www/html;
-    
-    location /new {
-        alias /tmp;
-    }
-}
-```
-Тогда при запросе страницы http://example.org/new/hello2.txt префикс location-a будет отброшен, и будет осуществлятся поиск в директории /tmp/.  
 ### Named Locations <a name="named_loc"></a>
 ```nginx
 server {
@@ -163,6 +131,7 @@ server {
 }
 ```
 В местоположение @notfound будут отправлены все запросы к ненайденным страницам, в котором происходим изменение запроса, а поиск будет происхдить в директории /tmp/. Такие конструкции недоступны извне и используются только для отладки с самого сервера или из локальной сети. 
+
 ### Директивы Index and Try Files <a name="try"></a>
 
 Директива index задает файлы, которые nginx будет искать, если пользователь не указал их в своем запросе. Пример:
@@ -193,4 +162,49 @@ server {
     }
 }
 ```
+## Обработка статических файлов <a name="stat"></a>  
 
+Рассмотрим пример:  
+```nginx
+server {
+    listen 80;
+    
+    root /var/www/html;
+    
+    location /new {
+        root /tmp;
+    }
+}
+```
+Важно понимать что весь запрос пользователя добавляется в root, в нашем случае это /var/www/html. Создадим 2-е директории:
+mkdir -p /var/www/html/TST/path && echo "TEST" > /var/www/html/TST/path/hello.txt. Допустим запрашиваем страницу http://example.org/TST/path/hello.txt -    
+nginx будет использовать директорию /var/www/html/TST/path/ и в ней искать файл hello.txt так как он не может попасть в location /new:    
+
+```
+$ curl -D - -s http://example.org/test/path/hi.txt
+HTTP/1.1 200 OK
+Server: nginx/1.14.0 (Ubuntu)
+Date: Sat, 13 Jun 2020 14:14:50 GMT
+Content-Type: text/plain
+Content-Length: 5
+Last-Modified: Sat, 13 Jun 2020 14:14:18 GMT
+Connection: keep-alive
+ETag: "5ee4df3a-5"
+Accept-Ranges: bytes
+
+**test**
+```
+Теперь давайте рассмотрим location /new, предварительно создав внутри файл hello2.txt в /new/tmp/, тогда запрос страницы http://example.org/new/hello2.txt отдаст нам код 404, так как такой страницы найти не удалось. 
+Так произашло потому что nginx взял из location /new путь /tmp и соединил его с путем указанным в запросе: /new/hello.txt. В итоге получилось: /tmp/new/hello2.txt. А так как такой директории нет (у нас директория /new/tmp/hello2.txt), то мы получили ошибку 404.   Чтобы избещать таких замен и повторений, нужно использовать директиву alias   
+```nginx
+server {
+    listen 80;
+    
+    root /var/www/html;
+    
+    location /new {
+        alias /tmp;
+    }
+}
+```
+Тогда при запросе страницы http://example.org/new/hello2.txt префикс location-a будет отброшен, и будет осуществлятся поиск в директории /tmp/.  

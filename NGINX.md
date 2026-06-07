@@ -115,7 +115,8 @@ location ^~ /admin/ {
      }
 ```  
 На запрос http://example.com/admin/test.Html будет получен ответ 202. См вложение Lesson2_Locations.txt).  
-##Обработка статических файлов <a name="stat"></a>  
+
+## Обработка статических файлов <a name="stat"></a>  
 
 Рассмотрим пример:  
 ```nginx
